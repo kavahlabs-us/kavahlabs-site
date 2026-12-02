@@ -1,0 +1,80 @@
+// Recebe os avisos do Stripe: compra feita, assinatura atualizada ou cancelada.
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+// Link de pagamento -> plano e moeda
+const LINKS: Record<string, [string, string]> = {
+  plink_1Ui5jAE5g65BHp3X0J5nMVsq: ["whatsapp", "brl"], plink_1Ui5jRE5g65BHp3XSih9Ub6p: ["whatsapp", "usd"],
+  plink_1Ui5jSE5g65BHp3Xw15wDtbD: ["essencial", "brl"], plink_1Ui5jTE5g65BHp3Xola8n0UF: ["essencial", "usd"],
+  plink_1Ui5jTE5g65BHp3XyJUIFW9z: ["time", "brl"], plink_1Ui5jUE5g65BHp3XgLw3Ygyb: ["time", "usd"],
+  plink_1Ui5jVE5g65BHp3X6Zz4cwaG: ["premium", "brl"], plink_1Ui5jWE5g65BHp3XaMb2TwKP: ["premium", "usd"],
+};
+// Preço da mensalidade -> plano (para trocas de plano feitas depois)
+const PRECOS: Record<string, string> = {
+  price_1Ui5igE5g65BHp3XqFDxE6yn: "whatsapp", price_1Ui5ihE5g65BHp3XWJHLxOVP: "whatsapp",
+  price_1Ui5iiE5g65BHp3Xa6tVBjA0: "essencial", price_1Ui5iiE5g65BHp3XukdIRUd6: "essencial",
+  price_1Ui5ijE5g65BHp3X6oVjI2pO: "time", price_1Ui5ijE5g65BHp3XdrPJk8Xj: "time",
+  price_1Ui5ikE5g65BHp3Xm2pfDgy3: "premium", price_1Ui5ikE5g65BHp3XidPoocYf: "premium",
+};
+const STATUS: Record<string, string> = {
+  active: "ativo", trialing: "ativo", past_due: "atrasado", unpaid: "atrasado",
+  canceled: "cancelado", incomplete_expired: "cancelado", incomplete: "pendente", paused: "atrasado",
+};
+
+const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+
+async function assinaturaValida(corpo: string, cabecalho: string | null, segredo: string) {
+  if (!cabecalho) return false;
+  const partes = Object.fromEntries(cabecalho.split(",").map((p) => p.split("=") as [string, string]));
+  const t = partes["t"];
+  const v1s = cabecalho.split(",").filter((p) => p.startsWith("v1=")).map((p) => p.slice(3));
+  if (!t || !v1s.length || Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
+  const chave = await crypto.subtle.importKey("raw", new TextEncoder().encode(segredo), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const esperado = hex(await crypto.subtle.sign("HMAC", chave, new TextEncoder().encode(`${t}.${corpo}`)));
+  return v1s.some((v) => v.length === esperado.length && [...v].every((c, i) => c === esperado[i]));
+}
+
+Deno.serve(async (req) => {
+  if (req.method !== "POST") return new Response("método não permitido", { status: 405 });
+  const corpo = await req.text();
+  if (!(await assinaturaValida(corpo, req.headers.get("stripe-signature"), Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? ""))) {
+    return new Response("assinatura inválida", { status: 400 });
+  }
+  const ev = JSON.parse(corpo);
+  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+  // Cada aviso só é processado uma vez
+  const { error: dup } = await db.from("eventos_stripe").insert({ id: ev.id, tipo: ev.type, payload: ev });
+  if (dup) return new Response("já recebido", { status: 200 });
+
+  const o = ev.data.object;
+
+  if (ev.type === "checkout.session.completed") {
+    const email = (o.customer_details?.email ?? o.customer_email ?? "").toLowerCase();
+    if (!email) return new Response("sem e-mail", { status: 200 });
+    const [plano, moeda] = LINKS[o.payment_link] ?? [null, o.currency];
+    const { error } = await db.from("clientes").upsert({
+      email,
+      nome: o.customer_details?.name ?? null,
+      telefone: o.customer_details?.phone ?? null,
+      plano, moeda,
+      status: o.payment_status === "paid" ? "ativo" : "pendente",
+      stripe_customer_id: o.customer ?? null,
+      stripe_subscription_id: o.subscription ?? null,
+    }, { onConflict: "email" });
+    if (error) return new Response("erro ao salvar", { status: 500 });
+  }
+
+  if (ev.type === "customer.subscription.updated" || ev.type === "customer.subscription.deleted") {
+    const plano = PRECOS[o.items?.data?.[0]?.price?.id];
+    const mudanca: Record<string, unknown> = { status: STATUS[o.status] ?? o.status };
+    if (plano) mudanca.plano = plano;
+    const { error } = await db.from("clientes").update(mudanca).eq("stripe_subscription_id", o.id);
+    if (error) return new Response("erro ao salvar", { status: 500 });
+  }
+
+  if (ev.type === "invoice.payment_failed" && o.subscription) {
+    await db.from("clientes").update({ status: "atrasado" }).eq("stripe_subscription_id", o.subscription);
+  }
+
+  return new Response("ok", { status: 200 });
+});
