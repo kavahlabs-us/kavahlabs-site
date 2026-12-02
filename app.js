@@ -1,4 +1,4 @@
-// Kavah Labs — idioma (EN principal, PT opcional), robozinhos dos agentes, demos e WhatsApp
+// Kavah Labs — idioma (PT/reais principal, EN/dólar opcional), robozinhos dos agentes, demos e WhatsApp
 (function () {
   var WHATSAPP = "19785957089";
   var root = document.documentElement;
@@ -141,14 +141,26 @@
     updateLinks(); renderRoster(); renderDetail(); playScene();
   }
   function wpp(msg) { return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg); }
+  // Links de pagamento do Stripe: "pt" em reais, "en" em dólar. Enquanto vazio, o botão abre o WhatsApp.
+  var CHECKOUT = {
+    whatsapp: { pt: "", en: "" },
+    essencial: { pt: "", en: "" },
+    time: { pt: "", en: "" },
+    premium: { pt: "", en: "" }
+  };
   function updateLinks() {
+    document.querySelectorAll(".js-buy").forEach(function (a) {
+      var link = (CHECKOUT[a.getAttribute("data-plan")] || {})[lang()];
+      a.href = link || wpp(a.getAttribute("data-" + lang()) || "Hi!");
+      a.target = "_blank"; a.rel = "noopener";
+    });
     var l = lang();
     document.querySelectorAll(".js-wpp").forEach(function (a) {
       a.href = wpp(a.getAttribute("data-" + l) || a.getAttribute("data-en") || "Hi!");
       a.target = "_blank"; a.rel = "noopener";
     });
   }
-  setLang(savedLang() === "pt" ? "pt" : "en", false);
+  setLang(savedLang() === "en" ? "en" : "pt", false);
   document.getElementById("lang").addEventListener("click", function () { setLang(lang() === "en" ? "pt" : "en", true); });
 
   // ---------- Aparecer ao rolar ----------
