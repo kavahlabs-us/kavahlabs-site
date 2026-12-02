@@ -143,10 +143,10 @@
   function wpp(msg) { return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg); }
   // Links de pagamento do Stripe: "pt" em reais, "en" em dólar. Enquanto vazio, o botão abre o WhatsApp.
   var CHECKOUT = {
-    whatsapp: { pt: "", en: "" },
-    essencial: { pt: "", en: "" },
-    time: { pt: "", en: "" },
-    premium: { pt: "", en: "" }
+    whatsapp: { pt: "https://buy.stripe.com/4gM14n7Edbozb7ScsM3gk00", en: "https://buy.stripe.com/3cIaEX2jTdwH3FqdwQ3gk01" },
+    essencial: { pt: "https://buy.stripe.com/5kQdR91fPbozb7S8cw3gk02", en: "https://buy.stripe.com/8x27sL2jT9gr1xi64o3gk03" },
+    time: { pt: "https://buy.stripe.com/7sY7sL0bL50bfo8dwQ3gk04", en: "https://buy.stripe.com/4gM4gzgaJboz8ZKdwQ3gk05" },
+    premium: { pt: "https://buy.stripe.com/3cIeVdbUtcsD1xiakE3gk06", en: "https://buy.stripe.com/bJedR92jT0JVek4dwQ3gk07" }
   };
   function updateLinks() {
     document.querySelectorAll(".js-buy").forEach(function (a) {
@@ -167,6 +167,16 @@
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
     document.querySelectorAll("section .wrap > *").forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+  }
+
+  // ---------- Volta do pagamento ----------
+  if (/[?&]compra=ok/.test(location.search)) {
+    var bar = document.createElement("div");
+    bar.className = "thanks";
+    bar.innerHTML = lang() === "pt"
+      ? "<b>Pagamento recebido!</b> Obrigada por escolher a Kavah Labs. Vamos te chamar no WhatsApp para montar o seu time."
+      : "<b>Payment received!</b> Thank you for choosing Kavah Labs. We'll reach out on WhatsApp to set up your team.";
+    document.body.insertBefore(bar, document.body.firstChild);
   }
 
   // ---------- Formulário ----------

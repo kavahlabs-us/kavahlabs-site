@@ -212,3 +212,4 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#F4DFA8,#D9B25E 40%,#ff
 .wa-plan{border-color:rgba(226,86,138,.6);background:radial-gradient(ellipse at 50% 0%,#2a1420,var(--card) 65%)}
 .wa-plan .plan-bots span{width:56px}
 @media (max-width:1180px) and (min-width:981px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan.featured{transform:none}}
+.thanks{background:linear-gradient(180deg,#F4DFA8,#D9B25E);color:var(--gold-ink);text-align:center;padding:14px 20px;font-size:.95rem}
