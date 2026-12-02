@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boas-vindas · Kavah Labs</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;600&family=Sora:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+.welcome{padding-block:48px 80px}
+.welcome .wrap{max-width:820px}
+.hello{display:flex;gap:20px;align-items:center;margin-bottom:28px}
+.hello-bots{display:grid;grid-template-columns:repeat(4,44px);gap:4px;flex:0 0 auto}
+.hello-bots span{animation:bob 3s ease-in-out infinite;animation-delay:var(--d)}
+.steps-mini{list-style:none;margin:28px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps-mini li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:.88rem;color:var(--muted);counter-increment:s}
+.steps-mini li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#24242c;color:var(--ink);font-weight:700;margin-bottom:8px}
+.steps-mini li.done::before{content:"✓";background:var(--gold);color:var(--gold-ink)}
+.steps-mini li.now{border-color:var(--gold);color:var(--ink)}
+.brain-form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:6px}
+.brain-form h2{font-size:1.5rem;margin-bottom:4px}
+.brain-form .hint{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.brain-form fieldset{border:0;border-top:1px solid var(--line);margin:18px 0 0;padding:18px 0 0;display:flex;flex-direction:column;gap:6px}
+.brain-form legend{font-family:var(--display);font-size:1rem;color:var(--gold);padding:0 0 8px}
+.brain-form textarea{width:100%;font:16px/1.5 var(--body);padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:6px;min-height:96px;resize:vertical}
+.brain-form small{color:var(--muted);font-size:.8rem;margin:-4px 0 6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok-box{display:none;background:linear-gradient(180deg,#F4DFA8,#D9B25E);color:var(--gold-ink);border-radius:20px;padding:24px;margin-top:16px}
+.ok-box h3{font-family:var(--display);font-weight:500;margin-bottom:6px}
+@media (max-width:640px){.steps-mini{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}.hello{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand-link" href="/" aria-label="Kavah Labs"><img src="assets/mark-96.png" alt="" width="36" height="36"><span class="brand">KAVAH <small>LABS</small></span></a>
+    <div class="bar-right"><button class="lang" id="lang" type="button"><span lang="en">PT · R$</span><span lang="pt">EN · US$</span></button></div>
+  </div>
+</header>
+
+<main class="welcome">
+  <div class="wrap">
+    <div class="hello">
+      <div class="hello-bots" id="bots"></div>
+      <div>
+        <p class="kicker"><span lang="pt">Pagamento confirmado</span><span lang="en">Payment confirmed</span></p>
+        <h1><span lang="pt">Boas-vindas ao seu time de agentes!</span><span lang="en">Welcome to your AI agent team!</span></h1>
+      </div>
+    </div>
+    <p class="lead"><span lang="pt">Agora a gente monta o <b>cérebro do seu negócio</b>: é dele que os agentes aprendem a falar como você, conhecer seus produtos e seguir suas regras. Leva uns 10 minutos.</span><span lang="en">Now we build your <b>business brain</b>: it's how the agents learn to talk like you, know your products and follow your rules. It takes about 10 minutes.</span></p>
+
+    <ol class="steps-mini">
+      <li class="done"><span lang="pt">Pagamento feito</span><span lang="en">Payment done</span></li>
+      <li class="now"><span lang="pt">Cérebro do negócio (agora)</span><span lang="en">Business brain (now)</span></li>
+      <li><span lang="pt">Reunião de implantação pelo WhatsApp</span><span lang="en">Setup call on WhatsApp</span></li>
+      <li><span lang="pt">Testes e agentes no ar</span><span lang="en">Testing and go-live</span></li>
+    </ol>
+
+    <form class="brain-form" id="brain" novalidate>
+      <h2><span lang="pt">O cérebro do seu negócio</span><span lang="en">Your business brain</span></h2>
+      <p class="hint"><span lang="pt">Escreva do seu jeito, como explicaria para uma funcionária nova. Se não souber algo agora, deixe em branco: a gente completa na reunião.</span><span lang="en">Write it your way, like you'd explain it to a new employee. Leave blank anything you're unsure of; we'll complete it on the call.</span></p>
+
+      <fieldset>
+        <legend><span lang="pt">Você</span><span lang="en">You</span></legend>
+        <div class="row2">
+          <div><label for="nome"><span lang="pt">Seu nome *</span><span lang="en">Your name *</span></label><input id="nome" name="nome" autocomplete="name" required></div>
+          <div><label for="email"><span lang="pt">E-mail usado na compra *</span><span lang="en">Email used at checkout *</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <small><span lang="pt">Esse e-mail é a sua chave para entrar nos agentes.</span><span lang="en">This email is your key to log in to the agents.</span></small>
+        <label for="whatsapp"><span lang="pt">Seu WhatsApp (com DDI) *</span><span lang="en">Your WhatsApp (with country code) *</span></label>
+        <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+55 11 99999-9999" required>
+      </fieldset>
+
+      <fieldset>
+        <legend><span lang="pt">O negócio</span><span lang="en">The business</span></legend>
+        <div class="row2">
+          <div><label for="negocio"><span lang="pt">Nome do negócio *</span><span lang="en">Business name *</span></label><input id="negocio" name="negocio" required></div>
+          <div><label for="segmento"><span lang="pt">O que vende ou faz</span><span lang="en">What you sell or do</span></label><input id="segmento" name="segmento" placeholder="Loja de roupa, salão, clínica…"></div>
+        </div>
+        <div class="row2">
+          <div><label for="site"><span lang="pt">Site ou loja online</span><span lang="en">Website or online store</span></label><input id="site" name="site" type="url" placeholder="https://"></div>
+          <div><label for="instagram">Instagram</label><input id="instagram" name="instagram" placeholder="@"></div>
+        </div>
+        <label for="publico"><span lang="pt">Quem é o seu cliente</span><span lang="en">Who your customer is</span></label>
+        <textarea id="publico" name="publico"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend><span lang="pt">Como a sua marca fala</span><span lang="en">How your brand talks</span></legend>
+        <label for="tom"><span lang="pt">Tom de voz</span><span lang="en">Tone of voice</span></label>
+        <textarea id="tom" name="tom_de_voz"></textarea>
+        <small><span lang="pt">Ex.: próxima e carinhosa, usa "amiga", emojis com moderação, nunca usa gírias.</span><span lang="en">E.g. warm and friendly, light emojis, never uses slang.</span></small>
+      </fieldset>
+
+      <fieldset>
+        <legend><span lang="pt">Produtos e regras</span><span lang="en">Products and rules</span></legend>
+        <label for="produtos"><span lang="pt">Principais produtos ou serviços, com preços</span><span lang="en">Main products or services, with prices</span></label>
+        <textarea id="produtos" name="produtos"></textarea>
+        <label for="politicas"><span lang="pt">Regras: frete, trocas, prazos, formas de pagamento, descontos</span><span lang="en">Rules: shipping, returns, delivery times, payment, discounts</span></label>
+        <textarea id="politicas" name="politicas"></textarea>
+        <label for="horario"><span lang="pt">Horário de atendimento humano</span><span lang="en">Human support hours</span></label>
+        <input id="horario" name="horario">
+        <label for="perguntas"><span lang="pt">Perguntas que os clientes mais fazem</span><span lang="en">Questions customers ask the most</span></label>
+        <textarea id="perguntas" name="perguntas_frequentes"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend><span lang="pt">Para o agente de WhatsApp (se o seu plano tiver)</span><span lang="en">For the WhatsApp agent (if your plan includes it)</span></legend>
+        <div class="row2">
+          <div><label for="wpp_negocio"><span lang="pt">Número do WhatsApp do negócio</span><span lang="en">Business WhatsApp number</span></label><input id="wpp_negocio" name="whatsapp_negocio" type="tel"></div>
+          <div><label for="nome_agente"><span lang="pt">Nome que o agente vai ter</span><span lang="en">Name for your agent</span></label><input id="nome_agente" name="nome_agente" placeholder="Ex.: Tellu"></div>
+        </div>
+        <label for="humano"><span lang="pt">Quando o agente deve passar para uma pessoa</span><span lang="en">When the agent should hand off to a person</span></label>
+        <textarea id="humano" name="quando_passar_humano"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend><span lang="pt">Algo mais</span><span lang="en">Anything else</span></legend>
+        <textarea id="obs" name="observacoes"></textarea>
+      </fieldset>
+
+      <button class="btn" type="submit" id="send"><span lang="pt">Enviar o cérebro do meu negócio</span><span lang="en">Send my business brain</span></button>
+      <p class="form-note" id="note" role="status"></p>
+    </form>
+
+    <div class="ok-box" id="ok">
+      <h3><span lang="pt">Recebemos! 🎉</span><span lang="en">Got it! 🎉</span></h3>
+      <p><span lang="pt">Em até 1 dia útil a gente te chama no WhatsApp para marcar a reunião de implantação.</span><span lang="en">Within 1 business day we'll message you on WhatsApp to book your setup call.</span></p>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+  // Endereço da função do Supabase que recebe o formulário (preenchido quando o projeto da Kavah existir)
+  const FORM_URL = "";
+  const WHATSAPP = "19785957089";
+  const root = document.documentElement;
+  const q = new URLSearchParams(location.search);
+  const plano = q.get("plano") || "";
+  const sessao = q.get("session_id") || "";
+  let lang = q.get("lang") === "en" ? "en" : "pt";
+  try { const s = localStorage.getItem("kavah-lang-choice"); if (!q.get("lang") && s) lang = s; } catch (e) {}
+  const setLang = l => { lang = l; root.dataset.lang = l; root.lang = l === "pt" ? "pt-BR" : "en"; };
+  setLang(lang);
+  document.getElementById("lang").onclick = () => setLang(lang === "pt" ? "en" : "pt");
+
+  const bots = document.getElementById("bots");
+  if (window.kavahRobot) bots.innerHTML = ["coordinator","content","copy","sales","finance","organization","operations","whatsapp"].map((k, i) => `<span style="--d:${i * .25}s">${kavahRobot(k)}</span>`).join("");
+
+  const form = document.getElementById("brain"), note = document.getElementById("note"), btn = document.getElementById("send");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (!data.nome || !data.email || !data.whatsapp || !data.negocio) {
+      note.textContent = lang === "pt" ? "Preencha nome, e-mail, WhatsApp e nome do negócio." : "Please fill in name, email, WhatsApp and business name.";
+      return;
+    }
+    data.plano = plano; data.stripe_session = sessao; data.idioma = lang;
+    btn.disabled = true;
+    note.textContent = lang === "pt" ? "Enviando…" : "Sending…";
+    try {
+      if (!FORM_URL) throw new Error("sem servidor");
+      const r = await fetch(FORM_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error(await r.text());
+      form.style.display = "none";
+      document.getElementById("ok").style.display = "block";
+      document.querySelector(".steps-mini li.now").classList.replace("now", "done");
+    } catch (err) {
+      // Se o servidor falhar, nada se perde: abre o WhatsApp com o formulário
+      const txt = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `*${k}*: ${v}`).join("\n");
+      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent((lang === "pt" ? "Cérebro do meu negócio:\n" : "My business brain:\n") + txt), "_blank", "noopener");
+      note.textContent = lang === "pt" ? "Abrimos o WhatsApp com as suas respostas. É só tocar em enviar." : "WhatsApp opened with your answers. Just tap send.";
+      btn.disabled = false;
+    }
+  });
+}
+</script>
+<script src="robots.js"></script>
+<script>{ const b = document.getElementById("bots"); if (window.kavahRobot && !b.innerHTML) b.innerHTML = ["coordinator","content","copy","sales","finance","organization","operations","whatsapp"].map((k, i) => `<span style="--d:${i * .25}s">${kavahRobot(k)}</span>`).join(""); }</script>
+</body>
+</html>
