@@ -58,3 +58,9 @@ for each row execute function public.tocar_atualizado_em();
 alter table public.clientes enable row level security;
 alter table public.cerebros enable row level security;
 alter table public.eventos_stripe enable row level security;
+
+-- Segredo do webhook do Stripe guardado no banco (só o servidor lê)
+create table if not exists public.config (chave text primary key, valor text not null);
+alter table public.config enable row level security;
+revoke all on public.clientes, public.cerebros, public.eventos_stripe, public.config from anon, authenticated;
+grant select, insert, update, delete on public.clientes, public.cerebros, public.eventos_stripe, public.config to service_role;

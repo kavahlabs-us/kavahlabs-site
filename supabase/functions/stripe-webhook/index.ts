@@ -32,7 +32,7 @@ const STATUS: Record<string, string> = {
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 
 async function assinaturaValida(corpo: string, cabecalho: string | null, segredo: string) {
-  if (!cabecalho) return false;
+  if (!cabecalho || !segredo) return false;
   const partes = Object.fromEntries(cabecalho.split(",").map((p) => p.split("=") as [string, string]));
   const t = partes["t"];
   const v1s = cabecalho.split(",").filter((p) => p.startsWith("v1=")).map((p) => p.slice(3));
@@ -45,11 +45,17 @@ async function assinaturaValida(corpo: string, cabecalho: string | null, segredo
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("método não permitido", { status: 405 });
   const corpo = await req.text();
-  if (!(await assinaturaValida(corpo, req.headers.get("stripe-signature"), Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? ""))) {
+  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  // O segredo do Stripe fica numa tabela privada (só o servidor lê)
+  let segredo = Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? "";
+  if (!segredo) {
+    const { data } = await db.from("config").select("valor").eq("chave", "stripe_webhook_secret").maybeSingle();
+    segredo = data?.valor ?? "";
+  }
+  if (!(await assinaturaValida(corpo, req.headers.get("stripe-signature"), segredo))) {
     return new Response("assinatura inválida", { status: 400 });
   }
   const ev = JSON.parse(corpo);
-  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
   // Cada aviso só é processado uma vez
   const { error: dup } = await db.from("eventos_stripe").insert({ id: ev.id, tipo: ev.type, payload: ev });
