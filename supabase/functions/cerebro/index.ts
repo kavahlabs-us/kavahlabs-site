@@ -42,7 +42,7 @@ Deno.serve(async (req) => {
   const { error: e2 } = await db.from("cerebros").insert(linha);
   if (e2) return new Response("erro ao salvar cérebro", { status: 500, headers: h });
 
-  if (cli.etapa === "aguardando_cerebro") await db.from("clientes").update({ etapa: "reuniao" }).eq("id", cli.id);
+  if (cli.etapa === "aguardando_cerebro" || cli.etapa === "lead") await db.from("clientes").update({ etapa: "reuniao" }).eq("id", cli.id);
 
   return new Response(JSON.stringify({ ok: true }), { headers: { ...h, "Content-Type": "application/json" } });
 });

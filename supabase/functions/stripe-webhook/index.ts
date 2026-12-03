@@ -1,4 +1,4 @@
-// Recebe os avisos do Stripe: compra feita, assinatura atualizada ou cancelada.
+// Recebe os avisos do Stripe: compra feita, checkout abandonado, assinatura atualizada ou cancelada.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 // Link de pagamento -> plano e moeda
@@ -77,6 +77,20 @@ Deno.serve(async (req) => {
       stripe_subscription_id: o.subscription ?? null,
     }, { onConflict: "email" });
     if (error) return new Response("erro ao salvar", { status: 500 });
+    // Quem era lead e pagou vai para "Pagou"
+    await db.from("clientes").update({ etapa: "aguardando_cerebro" }).eq("email", email).eq("etapa", "lead");
+  }
+
+  // Começou a pagar e não terminou: vira lead no CRM (sem mexer em quem já é cliente)
+  if (ev.type === "checkout.session.expired") {
+    const email = (o.customer_details?.email ?? o.customer_email ?? "").toLowerCase();
+    if (email) {
+      const [plano, moeda] = LINKS[o.payment_link] ?? [null, o.currency];
+      await db.from("clientes").upsert({
+        email, nome: o.customer_details?.name ?? null, telefone: o.customer_details?.phone ?? null,
+        plano, moeda, etapa: "lead", origem: "checkout abandonado",
+      }, { onConflict: "email", ignoreDuplicates: true });
+    }
   }
 
   if (ev.type === "customer.subscription.updated" || ev.type === "customer.subscription.deleted") {
