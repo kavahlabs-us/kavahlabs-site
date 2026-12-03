@@ -4,7 +4,7 @@ create table if not exists public.clientes (
   email text not null unique,
   nome text,
   telefone text,
-  plano text check (plano in ('whatsapp','essencial','time','premium')),
+  plano text check (plano in ('whatsapp','essencial','time','premium','gestao')),
   moeda text,
   status text not null default 'pendente', -- pendente | ativo | atrasado | cancelado
   stripe_customer_id text,

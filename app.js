@@ -1,197 +1,217 @@
-// Kavah Labs — idioma (PT/reais principal, EN/dólar opcional), robozinhos dos agentes, demos e WhatsApp
-(function () {
-  var WHATSAPP = "19785957089";
-  var root = document.documentElement;
+/* Kavah Labs — site do time de agentes */
+(function(){
+"use strict";
+var WHATSAPP="19785957089";
+var CHECKOUT={
+  whatsapp:{pt:"https://buy.stripe.com/dRmfZhe2BcsD3FqgJ23gk08",en:"https://buy.stripe.com/4gMcN5bUt9gra3O9gA3gk09"},
+  time:{pt:"https://buy.stripe.com/8x2aEXcYx2S3cbW0K43gk0a",en:"https://buy.stripe.com/eVq4gzbUt50bek4gJ23gk0b"},
+  premium:{pt:"https://buy.stripe.com/7sYaEX3nX3W75Ny64o3gk0c",en:"https://buy.stripe.com/7sYeVdaQpgITfo83Wg3gk0d"},
+  gestao:{pt:"https://buy.stripe.com/aFaeVdbUt78jfo864o3gk0e",en:"https://buy.stripe.com/5kQ14n9Ml1NZek4dwQ3gk0f"}
+};
 
-  // ---------- Agentes ----------
-  var ICON = {
-    headset: '<path d="M-14 4v-4a14 14 0 0 1 28 0v4" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><rect x="-18" y="2" width="8" height="12" rx="3" fill="#fff"/><rect x="10" y="2" width="8" height="12" rx="3" fill="#fff"/><path d="M14 14q0 8-10 8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>',
-    chat: '<path d="M-16-12h32a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5h-18l-9 8v-8h-5a5 5 0 0 1-5-5v-14a5 5 0 0 1 5-5z" fill="#fff"/><circle cx="-8" cy="0" r="2.6" fill="C"/><circle cx="0" cy="0" r="2.6" fill="C"/><circle cx="8" cy="0" r="2.6" fill="C"/>',
-    box: '<path d="M0-16L17-8V10L0 18L-17 10V-8z" fill="#fff"/><path d="M-17-8L0 0L17-8M0 0V18" fill="none" stroke="C" stroke-width="2.5" stroke-linejoin="round"/>',
-    camera: '<rect x="-18" y="-10" width="36" height="25" rx="5" fill="#fff"/><rect x="-7" y="-15" width="14" height="7" rx="2" fill="#fff"/><circle cx="0" cy="2.5" r="8" fill="C"/><circle cx="0" cy="2.5" r="4" fill="#fff"/>',
-    pen: '<g transform="rotate(-45)"><rect x="-5" y="-20" width="10" height="30" rx="2" fill="#fff"/><path d="M-5 10L0 20L5 10z" fill="#fff"/><rect x="-5" y="-14" width="10" height="3" fill="C"/></g>',
-    megaphone: '<path d="M-16-6h8l18-10v32l-18-10h-8z" fill="#fff"/><rect x="-12" y="6" width="6" height="11" rx="2" fill="#fff"/><path d="M15-6q5 6 0 12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>',
-    coin: '<circle r="17" fill="#fff"/><text y="7" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="20" fill="C">$</text>',
-    check: '<rect x="-14" y="-17" width="28" height="35" rx="4" fill="#fff"/><rect x="-6" y="-20" width="12" height="6" rx="2" fill="#fff" stroke="C" stroke-width="2"/><path d="M-8-5l3 3l5-6M-8 7l3 3l5-6" fill="none" stroke="C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3-4h5M3 8h5" stroke="C" stroke-width="2.4" stroke-linecap="round"/>'
-  };
+/* cada agente: cor, acessório do robô e textos */
+var AGENTS=[
+ {id:"tessa",n:"Tessa",c:"#9C6F57",acc:"crown",
+  r:{pt:"Coordenadora",en:"Coordinator"},
+  d:{pt:"Fala com você e com a sua equipe pelo WhatsApp. Junta o que cada agente sabe e responde em uma mensagem só.",en:"Talks to you and your team on WhatsApp. Gathers what every agent knows and answers in a single message."},
+  p:{pt:["Seu número e os da equipe cadastrados","Suas perguntas e pedidos, por mensagem"],en:["Your number and your team's registered","Your questions and requests, by message"]},
+  f:{pt:["Reconhece quem está falando","Consulta vendas, pedidos, estoque e tarefas","Chama o agente certo para cada assunto"],en:["Recognizes who is talking","Checks sales, orders, stock and tasks","Calls the right agent for each subject"]},
+  e:{pt:["Respostas na hora, no WhatsApp","Resumos e alertas do que precisa de você","Tarefas anotadas na sua agenda"],en:["Instant answers on WhatsApp","Summaries and alerts on what needs you","Tasks saved to your planner"]},
+  q:{pt:"Sempre que você chamar",en:"Whenever you call"},
+  a:{pt:["“Como foram as vendas?”","“Anota pra mim…”","“O que falta essa semana?”"],en:["“How were sales?”","“Note this…”","“What's left this week?”"]}},
+ {id:"tellu",n:"Tellu",c:"#B5836A",acc:"headset",
+  r:{pt:"Atendimento",en:"Customer service"},
+  d:{pt:"A única que fala com os seus clientes. Atende no WhatsApp 24h, mostra produtos e fecha pedidos.",en:"The only one who talks to your customers. Serves on WhatsApp 24/7, shows products and closes orders."},
+  p:{pt:["Catálogo, preços e políticas da loja","Tom de voz da sua marca","Quem da equipe chamar em cada caso"],en:["Catalog, prices and store policies","Your brand's tone of voice","Who on your team to call for each case"]},
+  f:{pt:["Responde dúvidas e manda fotos","Monta o pedido e gera o link de pagamento","Passa para uma pessoa quando precisa"],en:["Answers questions and sends photos","Builds the order and creates the payment link","Hands over to a person when needed"]},
+  e:{pt:["Cliente atendido a qualquer hora","Vendas fechadas fora do horário","Conversas marcadas para a equipe"],en:["Customers served at any hour","Sales closed after hours","Chats flagged for your team"]},
+  q:{pt:"24 horas por dia",en:"24 hours a day"},
+  a:{pt:["Atende sozinha","Chama a equipe em troca, atacado e parceria"],en:["Works on her own","Calls your team for returns, wholesale and partnerships"]}},
+ {id:"olivia",n:"Olívia",c:"#7E8C74",acc:"box",
+  r:{pt:"Operação e site",en:"Operations & store"},
+  d:{pt:"Cuida dos pedidos, do estoque e da organização do site: peso, medidas e categorias.",en:"Takes care of orders, stock and the store's organization: weight, measurements and categories."},
+  p:{pt:["Acesso à loja virtual","Mensagem quando chega ou sai produto"],en:["Access to your online store","A message when products arrive or leave"]},
+  f:{pt:["Confere pedidos parados toda hora","Atualiza estoque por mensagem","Completa peso, medidas e categorias"],en:["Checks stuck orders every hour","Updates stock by message","Fills in weight, measurements and categories"]},
+  e:{pt:["Alertas de pedido atrasado","Estoque sempre certo no site","Produtos organizados"],en:["Late-order alerts","Stock always right on the store","Organized products"]},
+  q:{pt:"De hora em hora",en:"Every hour"},
+  a:{pt:["“Chegaram 10 tops M”","“Quais produtos estão incompletos?”"],en:["“10 tops size M arrived”","“Which products are incomplete?”"]}},
+ {id:"cora",n:"Cora",c:"#A9746E",acc:"camera",
+  r:{pt:"Conteúdo",en:"Content"},
+  d:{pt:"Planeja os posts da semana e organiza o que precisa ser gravado.",en:"Plans the week's posts and organizes what needs to be filmed."},
+  p:{pt:["O que você quer destacar na semana","Fotos e vídeos que você gravar"],en:["What you want to highlight this week","Photos and videos you film"]},
+  f:{pt:["Monta o calendário de posts","Diz o que gravar e quando","Agenda no Instagram depois do seu ok"],en:["Builds the post calendar","Says what to film and when","Schedules on Instagram after your OK"]},
+  e:{pt:["Semana de conteúdo planejada","Lista do que gravar","Posts agendados"],en:["A planned content week","A shot list","Scheduled posts"]},
+  q:{pt:"Toda semana",en:"Every week"},
+  a:{pt:["“Monta a semana que vem”"],en:["“Plan next week”"]}},
+ {id:"clara",n:"Clara",c:"#C29A6B",acc:"pen",
+  r:{pt:"Textos",en:"Copy"},
+  d:{pt:"Escreve legendas e as descrições dos produtos do site, no tom da sua marca.",en:"Writes captions and product descriptions for your store, in your brand's voice."},
+  p:{pt:["Informações do produto","Seu jeito de falar"],en:["Product information","Your way of speaking"]},
+  f:{pt:["Escreve legendas dos posts","Escreve descrições de produto","Ajusta o texto quando você corrige"],en:["Writes post captions","Writes product descriptions","Adjusts the copy when you correct it"]},
+  e:{pt:["Textos prontos para aprovar","Site com descrições completas"],en:["Copy ready to approve","A store with complete descriptions"]},
+  q:{pt:"Quando tem post ou produto novo",en:"With every new post or product"},
+  a:{pt:["“Escreve a legenda do post de sexta”"],en:["“Write Friday's caption”"]}},
+ {id:"vivi",n:"Vivi",c:"#8E6C88",acc:"chart",
+  r:{pt:"Anúncios",en:"Ads"},
+  d:{pt:"Lê os números das campanhas e manda o relatório todo dia às 8h. Sugere, mas não mexe.",en:"Reads your campaign numbers and sends the report every day at 8am. Suggests, never touches."},
+  p:{pt:["Acesso de leitura à conta de anúncios"],en:["Read access to your ad account"]},
+  f:{pt:["Lê gasto, vendas e retorno","Compara com os dias anteriores","Aponta o que está bom e o que não está"],en:["Reads spend, sales and return","Compares with previous days","Points out what works and what doesn't"]},
+  e:{pt:["Relatório das 8h no WhatsApp","Sugestões para você decidir"],en:["8am report on WhatsApp","Suggestions for you to decide"]},
+  q:{pt:"Todo dia às 8h",en:"Every day at 8am"},
+  a:{pt:["“Como estão os anúncios?”"],en:["“How are the ads doing?”"]}},
+ {id:"fina",n:"Fina",c:"#6F8A8C",acc:"coin",
+  r:{pt:"Financeiro",en:"Finance"},
+  d:{pt:"Organiza entradas, saídas e contas a pagar, e prepara os números do mês.",en:"Organizes income, expenses and bills, and prepares the month's numbers."},
+  p:{pt:["Lançamentos e contas da empresa"],en:["Your business's entries and bills"]},
+  f:{pt:["Junta vendas e despesas","Avisa contas perto do vencimento","Fecha os números do mês"],en:["Brings sales and expenses together","Warns about bills coming due","Closes the month's numbers"]},
+  e:{pt:["Resumo financeiro da semana","Lista do que pagar"],en:["Weekly finance summary","List of what to pay"]},
+  q:{pt:"Toda segunda",en:"Every Monday"},
+  a:{pt:["“Quanto entrou esse mês?”"],en:["“How much came in this month?”"]}},
+ {id:"orla",n:"Orla",c:"#9A8A70",acc:"clip",
+  r:{pt:"Organização",en:"Organization"},
+  d:{pt:"Cuida da agenda, das tarefas e da pauta da reunião da semana.",en:"Handles the calendar, tasks and the weekly meeting agenda."},
+  p:{pt:["Suas tarefas e compromissos"],en:["Your tasks and appointments"]},
+  f:{pt:["Organiza tarefas por prioridade","Monta a pauta da reunião","Lembra do que ficou pendente"],en:["Prioritizes tasks","Builds the meeting agenda","Reminds you what's pending"]},
+  e:{pt:["Semana organizada","Pauta pronta para a reunião"],en:["An organized week","A ready meeting agenda"]},
+  q:{pt:"Toda segunda",en:"Every Monday"},
+  a:{pt:["“Monta a pauta da reunião”"],en:["“Build the meeting agenda”"]}}
+];
+var BY={};AGENTS.forEach(function(a){BY[a.id]=a;});
 
-  var AGENTS = {
-    coordinator: { c: "#8B74FF", l: "#EEEAFF", i: "headset",
-      en: { n: "Coordinator", r: "Your single point of contact", d: "Receives what you ask, calls the right agent and brings back the answer or a draft for you to approve.", does: ["Routes each request to the right agent", "Gathers drafts waiting for approval", "Keeps every agent on the same page"], ask: "What needs my attention today?", out: "3 things: 2 posts waiting for approval, stock is low on the black leggings in M, and 1 customer asked for you." },
-      pt: { n: "Coordenador", r: "Seu único contato com o time", d: "Recebe o que você pede, chama o agente certo e devolve a resposta ou um rascunho para você aprovar.", does: ["Passa cada pedido para o agente certo", "Junta os rascunhos que esperam aprovação", "Mantém todos os agentes alinhados"], ask: "O que precisa da minha atenção hoje?", out: "3 coisas: 2 posts esperando aprovação, a legging preta M está acabando e 1 cliente pediu para falar com você." } },
-    organization: { c: "#C08A5E", l: "#F5ECE5", i: "check",
-      en: { n: "Organization", r: "Routine, meetings and tasks", d: "Makes sure nothing is forgotten: meeting agendas, tasks with owners and deadlines, reminders.", does: ["Weekly meeting agenda", "Task list with owner and deadline", "Reminders and follow-ups"], ask: "Prepare Monday's meeting with my partner.", out: "Agenda ready: last week's sales, 4 open tasks, new collection photos, and 2 decisions for you both." },
-      pt: { n: "Organização", r: "Rotina, reuniões e tarefas", d: "Cuida para que nada fique esquecido: pauta de reunião, tarefas com dona e prazo, lembretes.", does: ["Pauta da reunião da semana", "Tarefas com responsável e prazo", "Lembretes e cobrança de prazos"], ask: "Prepara a reunião de segunda com a minha sócia.", out: "Pauta pronta: vendas da semana, 4 tarefas abertas, fotos da coleção nova e 2 decisões para vocês." } },
-    content: { c: "#F59A3C", l: "#FEF0E2", i: "camera",
-      en: { n: "Content", r: "Instagram and calendar", d: "Plans your week of posts from what sells, what's in stock and what's launching.", does: ["Weekly content calendar", "Reel scripts and shot lists", "Launch ideas"], ask: "Plan next week's Instagram.", out: "5 posts: 2 Reels (try-on and behind the scenes), 1 carousel of best sellers, 2 stories with a poll. Scripts included." },
-      pt: { n: "Conteúdo", r: "Instagram e calendário", d: "Planeja a semana de posts a partir do que vende, do que tem estoque e dos lançamentos.", does: ["Calendário semanal de conteúdo", "Roteiros de Reels e lista de fotos", "Ideias para lançamentos"], ask: "Planeja o Instagram da semana que vem.", out: "5 posts: 2 Reels (provador e bastidores), 1 carrossel dos mais vendidos, 2 stories com enquete. Roteiros inclusos." } },
-    copy: { c: "#4B93E6", l: "#E5F0FC", i: "pen",
-      en: { n: "Copy", r: "Words that sell", d: "Writes every text in your brand's voice. The other agents ask it for words too.", does: ["Product descriptions", "Captions and ad copy", "Campaign messages and emails"], ask: "Write the description for the new set.", out: "“Double-layer, zero see-through. The set that goes from the gym to coffee without changing.” + full description and sizes." },
-      pt: { n: "Copy", r: "Textos que vendem", d: "Escreve todos os textos no tom da sua marca. Os outros agentes também pedem texto para ele.", does: ["Descrições de produto", "Legendas e textos de anúncio", "Mensagens de campanha e e-mails"], ask: "Escreve a descrição do conjunto novo.", out: "“Dupla camada, zero transparência. O conjunto que vai do treino ao café sem trocar.” + descrição completa e medidas." } },
-    sales: { c: "#E85A5A", l: "#FCE8E8", i: "megaphone",
-      en: { n: "Sales", r: "Campaigns, goals and ads", d: "Brings customers back and tracks whether you're on the way to this month's goal.", does: ["Win-back and launch campaigns", "Monthly goal tracking", "Ad performance report"], ask: "Who hasn't bought in 60 days?", out: "42 customers. Draft message ready with early access to the new collection. Approve to send." },
-      pt: { n: "Comercial", r: "Campanhas, metas e anúncios", d: "Faz quem já comprou voltar e acompanha se você está no caminho da meta do mês.", does: ["Campanhas de recompra e lançamento", "Acompanhamento da meta do mês", "Relatório dos anúncios"], ask: "Quem não compra há 60 dias?", out: "42 clientes. Mensagem pronta com acesso antecipado à coleção nova. Aprova para enviar." } },
-    finance: { c: "#3DB065", l: "#E4F5E9", i: "coin",
-      en: { n: "Finance", r: "Cash, fees and weekly close", d: "Shows what really came in, after payment fees, and has your weekly close ready.", does: ["Daily and monthly cash", "Net value after card and platform fees", "Weekly close and bills to pay"], ask: "How did we do this week?", out: "Gross $4,120, fees $187, net $3,933. 12% above last week. 2 bills due Friday." },
-      pt: { n: "Financeiro", r: "Caixa, taxas e fechamento", d: "Mostra quanto entrou de verdade, já sem as taxas, e deixa o fechamento da semana pronto.", does: ["Caixa do dia e do mês", "Valor líquido depois das taxas", "Fechamento semanal e contas a pagar"], ask: "Como fomos essa semana?", out: "Bruto R$ 12.400, taxas R$ 560, líquido R$ 11.840. 12% acima da semana passada. 2 contas vencem sexta." } },
-    operations: { c: "#22B39C", l: "#E3F6F2", i: "box",
-      en: { n: "Operations", r: "Stock, orders and store", d: "Watches the business all day and warns you before small things become problems.", does: ["Low-stock alerts by color and size", "Orders to pack, without tracking or unpaid", "Products missing price, photo or weight"], ask: "What's pending in the store?", out: "4 orders to pack, 1 without tracking, 2 sizes running out, 3 products with no description on the site." },
-      pt: { n: "Operação", r: "Estoque, pedidos e loja", d: "Vigia o negócio o dia todo e avisa antes que coisa pequena vire problema.", does: ["Alerta de estoque por cor e tamanho", "Pedidos para embalar, sem rastreio ou sem pagamento", "Produtos sem preço, foto ou peso"], ask: "O que está pendente na loja?", out: "4 pedidos para embalar, 1 sem rastreio, 2 tamanhos acabando, 3 produtos sem descrição no site." } },
-    whatsapp: { c: "#E2568A", l: "#FDEAF0", i: "chat", premium: true,
-      en: { n: "WhatsApp", r: "Serves customers 24/7", d: "Answers customers on WhatsApp in your brand's voice, closes orders and sends you a daily summary.", does: ["Answers questions and shows products", "Closes orders with a payment link", "Sends order updates and tracking"], ask: "(a customer) Do you have it in M?", out: "“Yes, 3 left in M! Want me to set one aside? Here's the payment link 👇”" },
-      pt: { n: "WhatsApp", r: "Atende clientes 24h", d: "Responde as clientes no WhatsApp no tom da sua marca, fecha pedidos e te manda um resumo diário.", does: ["Tira dúvidas e mostra produtos", "Fecha pedidos com link de pagamento", "Manda atualizações e rastreio"], ask: "(uma cliente) Tem no M?", out: "“Tem sim, restam 3 no M! Quer que eu separe? Aqui está o link de pagamento 👇”" } }
-  };
-  var ORDER = ["coordinator", "organization", "content", "copy", "sales", "finance", "operations", "whatsapp"];
+function acc(t,c){
+  switch(t){
+    case"crown":return '<path d="M38 18l6 8 6-10 6 10 6-8-2 12H40z" fill="#E3B85C"/>';
+    case"headset":return '<path d="M30 46a20 20 0 0140 0" fill="none" stroke="'+c+'" stroke-width="4"/><rect x="25" y="44" width="8" height="14" rx="4" fill="'+c+'"/><rect x="67" y="44" width="8" height="14" rx="4" fill="'+c+'"/>';
+    case"box":return '<rect x="64" y="66" width="20" height="16" rx="2" fill="#C9A56B"/><path d="M64 72h20M74 66v6" stroke="#8C6E3F" stroke-width="2"/>';
+    case"camera":return '<rect x="62" y="66" width="22" height="15" rx="3" fill="#3A2E28"/><circle cx="73" cy="73.5" r="4.5" fill="#CDBFB4"/>';
+    case"pen":return '<path d="M66 84l14-18 4 3-14 18-5 1z" fill="#3A2E28"/>';
+    case"chart":return '<rect x="64" y="70" width="5" height="12" fill="'+c+'"/><rect x="71" y="64" width="5" height="18" fill="'+c+'"/><rect x="78" y="60" width="5" height="22" fill="'+c+'"/>';
+    case"coin":return '<circle cx="74" cy="73" r="9" fill="#E3B85C"/><text x="74" y="77" font-size="11" text-anchor="middle" fill="#8C6E3F" font-family="sans-serif" font-weight="700">$</text>';
+    case"clip":return '<rect x="64" y="62" width="18" height="22" rx="2" fill="#FFFDFA" stroke="#3A2E28" stroke-width="2"/><path d="M68 70h10M68 75h10M68 80h6" stroke="'+c+'" stroke-width="2"/>';
+  }return"";
+}
+function robot(id,size){
+  var a=BY[id],c=a.c,s=size||56;
+  return '<span class="rb" style="--rbc:'+c+';background:'+c+'22;width:'+s+'px;height:'+s+'px"><svg viewBox="0 0 100 100" width="'+(s*.86)+'" height="'+(s*.86)+'" aria-hidden="true">'+
+    '<line x1="50" y1="14" x2="50" y2="24" stroke="'+c+'" stroke-width="3"/><circle cx="50" cy="12" r="4" fill="'+c+'"/>'+
+    '<rect x="26" y="24" width="48" height="38" rx="14" fill="#FFFDFA" stroke="'+c+'" stroke-width="3"/>'+
+    '<rect x="33" y="33" width="34" height="20" rx="9" fill="#2B211C"/>'+
+    '<circle cx="43" cy="43" r="3.4" fill="#F3D9C6"/><circle cx="57" cy="43" r="3.4" fill="#F3D9C6"/>'+
+    '<path d="M45 49q5 3 10 0" stroke="#F3D9C6" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
+    '<rect x="32" y="64" width="36" height="24" rx="10" fill="'+c+'"/><circle cx="50" cy="76" r="4" fill="#FFFDFA"/>'+
+    acc(a.acc,c)+'</svg></span>';
+}
 
-  function robot(key) {
-    var a = AGENTS[key], c = a.c, l = a.l;
-    var ic = ICON[a.i].replace(/"C"/g, '"' + c + '"');
-    return '<svg class="robot" viewBox="0 0 200 220" aria-hidden="true">' +
-      '<ellipse cx="100" cy="212" rx="56" ry="6" fill="#000" opacity=".35"/>' +
-      '<line x1="100" y1="34" x2="100" y2="16" stroke="' + c + '" stroke-width="4" stroke-linecap="round"/>' +
-      '<circle class="bulb" cx="100" cy="13" r="8" fill="' + c + '"/>' +
-      '<rect x="34" y="62" width="14" height="28" rx="6" fill="' + c + '"/><rect x="152" y="62" width="14" height="28" rx="6" fill="' + c + '"/>' +
-      '<rect x="44" y="32" width="112" height="86" rx="30" fill="' + l + '" stroke="' + c + '" stroke-width="4"/>' +
-      '<rect x="58" y="46" width="84" height="56" rx="20" fill="#1b1a20"/>' +
-      '<g class="eyes"><ellipse cx="82" cy="70" rx="8" ry="10" fill="#fff"/><ellipse cx="118" cy="70" rx="8" ry="10" fill="#fff"/>' +
-      '<circle cx="84" cy="67" r="3" fill="#1b1a20"/><circle cx="120" cy="67" r="3" fill="#1b1a20"/></g>' +
-      '<path d="M88 88q12 9 24 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<circle cx="68" cy="86" r="5" fill="' + c + '" opacity=".6"/><circle cx="132" cy="86" r="5" fill="' + c + '" opacity=".6"/>' +
-      '<rect x="88" y="116" width="24" height="10" rx="3" fill="' + c + '"/>' +
-      '<path class="arm-l" d="M54 140q-18 8-20 34" fill="none" stroke="' + c + '" stroke-width="11" stroke-linecap="round"/>' +
-      '<path class="arm-r" d="M146 140q18 8 20 34" fill="none" stroke="' + c + '" stroke-width="11" stroke-linecap="round"/>' +
-      '<circle cx="34" cy="178" r="9" fill="' + l + '" stroke="' + c + '" stroke-width="3.5"/><circle cx="166" cy="178" r="9" fill="' + l + '" stroke="' + c + '" stroke-width="3.5"/>' +
-      '<rect x="56" y="124" width="88" height="80" rx="26" fill="' + l + '" stroke="' + c + '" stroke-width="4"/>' +
-      '<circle cx="100" cy="163" r="27" fill="' + c + '"/><g transform="translate(100 163)">' + ic + '</g></svg>';
+var lang="pt";
+function T(o){return o[lang]||o.pt;}
+
+/* topo: idioma */
+function setLang(l){
+  lang=l;document.documentElement.setAttribute("data-lang",l);
+  document.documentElement.lang=l==="pt"?"pt-BR":"en";
+  try{localStorage.setItem("kv_lang",l);}catch(e){}
+  updateLinks();renderDetail(cur,true);renderMap();renderDuo();restartHero();
+}
+function updateLinks(){
+  document.querySelectorAll(".js-buy").forEach(function(b){var p=CHECKOUT[b.dataset.plan];if(p){b.href=p[lang];b.target="_blank";b.rel="noopener";}});
+  document.querySelectorAll(".js-wpp").forEach(function(b){b.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(b.dataset[lang]||"");b.target="_blank";b.rel="noopener";});
+}
+
+/* linhas de robôs */
+function teamRow(el,size){if(!el)return;el.innerHTML=AGENTS.map(function(a){return '<figure>'+robot(a.id,size).replace('class="rb"','class="rb float" style="animation-delay:'+(Math.random()*2).toFixed(2)+'s;'+'"').replace('" style="--rbc','; --rbc')+'<figcaption>'+a.n+'</figcaption></figure>';}).join("");}
+function planBots(){document.querySelectorAll("[data-bots]").forEach(function(el){el.innerHTML=el.dataset.bots.split(",").map(function(id){return robot(id,34);}).join("");});}
+
+/* conversa do herói */
+var HERO={pt:[["eu","Bom dia! Como foram as vendas ontem?"],["ela","Bom dia! Ontem foram 7 pedidos. 2 ainda esperam envio, a Olívia já avisou a equipe."],["eu","Chegaram 10 tops pretos M"],["ela","Pronto: a Olívia somou 10 ao estoque e o site já está atualizado."],["ela","E a Tellu está com 1 cliente pedindo troca, esperando vocês."]],
+          en:[["eu","Morning! How were sales yesterday?"],["ela","Morning! 7 orders yesterday. 2 are waiting to ship, Olívia already told the team."],["eu","10 black tops size M arrived"],["ela","Done: Olívia added 10 to stock and the store is updated."],["ela","Also, Tellu has 1 customer asking for a return, waiting for you."]]};
+var heroT=[];
+function restartHero(){
+  heroT.forEach(clearTimeout);heroT=[];
+  var box=document.getElementById("heroChat");if(!box)return;
+  var msgs=HERO[lang];
+  box.innerHTML=msgs.map(function(m){return '<div class="bl '+m[0]+'">'+(m[0]==="ela"?'<small>Tessa</small>':'')+m[1]+'</div>';}).join("");
+  var els=box.querySelectorAll(".bl");
+  var red=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  els.forEach(function(e,i){if(red){e.classList.add("on");}else heroT.push(setTimeout(function(){e.classList.add("on");},400+i*1100));});
+}
+
+/* um número, duas assistentes */
+function phone(who,sub,msgs){
+  return '<div class="ph-top">'+robot(who,36)+'<div><b>'+BY[who].n+'</b><span>'+sub+'</span></div></div><div class="ph-body">'+msgs.map(function(m){return '<div class="bl '+m[0]+'">'+m[1]+'</div>';}).join("")+'</div>';
+}
+function renderDuo(){
+  var a=document.getElementById("duoA"),b=document.getElementById("duoB");if(!a)return;
+  if(lang==="pt"){
+    a.innerHTML=phone("tessa","você → coordenadora",[["eu","Tem cliente esperando a gente?"],["ela","Sim, 2: uma troca de tamanho e um pedido de atacado. Quer que eu te mande os contatos?"]]);
+    b.innerHTML=phone("tellu","cliente → atendente",[["eu","Oi! Tem a legging preta no P?"],["ela","Oi! Tem sim 😊 Quer que eu te mande as fotos e o link para finalizar?"]]);
+  }else{
+    a.innerHTML=phone("tessa","you → coordinator",[["eu","Is any customer waiting for us?"],["ela","Yes, 2: a size exchange and a wholesale request. Want their contacts?"]]);
+    b.innerHTML=phone("tellu","customer → service agent",[["eu","Hi! Do you have the black leggings in S?"],["ela","Hi! Yes we do 😊 Want photos and the link to check out?"]]);
   }
+}
 
-  function lang() { return root.getAttribute("data-lang") || "en"; }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
+/* mapa do time */
+function renderMap(){
+  var box=document.getElementById("mapa-svg");if(!box)return;
+  var W=1100,H=520,cx=550,cy=250,R=205;
+  var ring=["olivia","cora","clara","vivi","fina","orla"];
+  var out='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans,sans-serif">';
+  var you=lang==="pt"?"Você e a equipe":"You and your team",cli=lang==="pt"?"Seus clientes":"Your customers";
+  var pts=ring.map(function(id,i){return{id:id,x:cx+((i%3)-1)*230,y:i<3?92:418};});
+  pts.forEach(function(p){out+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p.x+'" y2="'+p.y+'" stroke="#E6DBD0" stroke-width="2" stroke-dasharray="5 6"/>';});
+  out+='<line x1="110" y1="'+cy+'" x2="'+(cx-60)+'" y2="'+cy+'" stroke="#9C6F57" stroke-width="2.5"/>';
+  out+='<line x1="'+(W-110)+'" y1="'+cy+'" x2="'+(cx+60)+'" y2="'+cy+'" stroke="#C9A08A" stroke-width="2.5"/>';
+  out+='<text x="110" y="'+(cy-14)+'" font-size="15" fill="#6E5D52" font-weight="600">'+you+'</text><text x="110" y="'+(cy+26)+'" font-size="13" fill="#8A7B70">WhatsApp</text>';
+  out+='<text x="'+(W-110)+'" y="'+(cy-14)+'" font-size="15" fill="#6E5D52" font-weight="600" text-anchor="end">'+cli+'</text><text x="'+(W-110)+'" y="'+(cy+26)+'" font-size="13" fill="#8A7B70" text-anchor="end">WhatsApp 24h</text>';
+  out+='</svg>';
+  var html='<div style="position:relative">'+out;
+  function node(id,x,y,s,big){var a=BY[id];return '<div style="position:absolute;left:'+(x/W*100)+'%;top:'+(y/H*100)+'%;transform:translate(-50%,-50%);text-align:center;width:'+(big?160:130)+'px">'+robot(id,s)+'<div style="font-family:Cormorant Garamond,serif;font-size:'+(big?26:20)+'px;line-height:1.1;margin-top:4px">'+a.n+'</div><div style="font-size:12px;color:#8A7B70">'+T(a.r)+'</div></div>';}
+  html+=node("tessa",cx,cy,92,true);
+  html+=node("tellu",cx+250,cy,64);
+  pts.forEach(function(p){html+=node(p.id,p.x,p.y,56);});
+  html+='</div>';
+  box.innerHTML=html;
+  if(window.innerWidth<700){box.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:8px">'+AGENTS.map(function(a){return '<div style="text-align:center">'+robot(a.id,56)+'<div style="font-family:Cormorant Garamond,serif;font-size:21px">'+a.n+'</div><div style="font-size:12.5px;color:#8A7B70">'+T(a.r)+'</div></div>';}).join("")+'</div>';}
+}
 
-  // robozinhos soltos
-  document.querySelectorAll(".bot-slot").forEach(function (el) { el.innerHTML = robot(el.getAttribute("data-bot")); });
-  document.querySelectorAll(".plan-bots").forEach(function (el) {
-    el.innerHTML = el.getAttribute("data-bots").split(",").map(function (k) { return '<span title="' + k + '">' + robot(k) + "</span>"; }).join("");
-  });
-  ["brainBots", "contactBots"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.innerHTML = ORDER.map(function (k, i) { return '<span style="--d:' + (i * 0.25) + 's">' + robot(k) + "</span>"; }).join("");
-  });
+/* time: abas e detalhe */
+var cur="tessa";
+function renderRoster(){
+  var r=document.getElementById("roster");if(!r)return;
+  r.innerHTML=AGENTS.map(function(a){return '<button class="ag'+(a.id===cur?' on':'')+'" role="tab" aria-selected="'+(a.id===cur)+'" data-ag="'+a.id+'">'+robot(a.id,34)+a.n+'</button>';}).join("");
+}
+function li(arr){return '<ul>'+arr.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>';}
+function renderDetail(id,quiet){
+  cur=id;renderRoster();
+  var a=BY[id],d=document.getElementById("detail");if(!d)return;
+  var L=lang==="pt"?{p:"O que precisa de você",f:"O que faz",e:"O que entrega",q:"Quando trabalha",a:"Você pode pedir"}:{p:"What it needs from you",f:"What it does",e:"What it delivers",q:"When it works",a:"You can ask"};
+  d.innerHTML='<div class="swap"><div class="d-head">'+robot(id,96)+'<div><p class="tag">'+T(a.r)+'</p><h3>'+a.n+'</h3><p>'+T(a.d)+'</p></div></div>'+
+   '<div class="flow"><div class="fc c1"><h4>'+L.p+'</h4>'+li(T(a.p))+'</div><div class="arrow">→</div><div class="fc"><h4>'+L.f+'</h4>'+li(T(a.f))+'</div><div class="arrow">→</div><div class="fc c3"><h4>'+L.e+'</h4>'+li(T(a.e))+'</div></div>'+
+   '<div class="d-foot"><div><b>'+L.q+'</b>'+T(a.q)+'</div><div><b>'+L.a+'</b>'+T(a.a).map(function(x){return '<span class="chip">'+x+'</span>';}).join("")+'</div></div></div>';
+}
 
-  // ---------- Time clicável ----------
-  var current = "coordinator";
-  var roster = document.getElementById("roster"), detail = document.getElementById("detail");
-  function renderRoster() {
-    var L = lang();
-    roster.innerHTML = ORDER.map(function (k) {
-      var a = AGENTS[k], t = a[L];
-      return '<button type="button" role="tab" class="agent-btn' + (k === current ? " on" : "") + '" data-k="' + k + '" aria-selected="' + (k === current) + '" style="--c:' + a.c + '">' +
-        '<span class="ab-bot">' + robot(k) + "</span><span class=\"ab-name\">" + esc(t.n) + "</span>" +
-        (a.premium ? '<span class="ab-prem">Premium</span>' : "") + "</button>";
-    }).join("");
-  }
-  function renderDetail() {
-    var a = AGENTS[current], t = a[lang()], pt = lang() === "pt";
-    detail.style.setProperty("--c", a.c);
-    detail.innerHTML =
-      '<div class="d-head"><div class="d-bot">' + robot(current) + "</div><div>" +
-      (a.premium ? '<p class="tag">Premium</p>' : "") +
-      "<h3>" + esc(t.n) + '</h3><p class="d-role">' + esc(t.r) + "</p><p>" + esc(t.d) + "</p></div></div>" +
-      '<div class="d-cols"><div><p class="d-lbl">' + (pt ? "O que faz" : "What it does") + '</p><ul>' +
-      t.does.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
-      '<div class="d-ex"><p class="d-lbl">' + (pt ? "Exemplo" : "Example") + '</p>' +
-      '<p class="bub me">' + esc(t.ask) + '</p><p class="bub it"><small>' + esc(t.n) + "</small>" + esc(t.out) + "</p></div></div>";
-    detail.classList.remove("swap"); void detail.offsetWidth; detail.classList.add("swap");
-  }
-  roster.addEventListener("click", function (e) {
-    var b = e.target.closest(".agent-btn"); if (!b) return;
-    current = b.getAttribute("data-k"); renderRoster(); renderDetail();
-  });
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-ag]");if(b){renderDetail(b.dataset.ag);return;}
+  if(e.target.closest("#lang")){setLang(lang==="pt"?"en":"pt");}
+});
 
-  // ---------- Conversa animada do herói ----------
-  var SCENES = [
-    { k: "content", en: ["Plan next week's posts.", "Calling Content…", "5 posts planned: 2 Reels, 1 carousel, 2 stories. Want to see the scripts?"], pt: ["Planeja os posts da semana que vem.", "Chamando Conteúdo…", "5 posts planejados: 2 Reels, 1 carrossel, 2 stories. Quer ver os roteiros?"] },
-    { k: "finance", en: ["How much did we make this week?", "Calling Finance…", "Net $3,933 after fees, 12% above last week."], pt: ["Quanto a gente fez essa semana?", "Chamando Financeiro…", "Líquido de R$ 11.840 depois das taxas, 12% acima da semana passada."] },
-    { k: "sales", en: ["Bring back customers who stopped buying.", "Calling Sales…", "42 customers found. Message drafted with early access. Approve to send?"], pt: ["Traz de volta quem parou de comprar.", "Chamando Comercial…", "42 clientes encontradas. Mensagem pronta com acesso antecipado. Aprova o envio?"] },
-    { k: "copy", en: ["Write the caption for the new set.", "Calling Copy…", "“From the gym to coffee, no change needed.” Two more options inside."], pt: ["Escreve a legenda do conjunto novo.", "Chamando Copy…", "“Do treino ao café, sem trocar de roupa.” Mais duas opções aqui."] }
-  ];
-  var demo = document.getElementById("demo"), scene = 0, timers = [];
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-  function playScene() {
-    clearTimers();
-    var s = SCENES[scene], t = s[lang()], a = AGENTS[s.k];
-    demo.innerHTML = "";
-    document.querySelectorAll(".orbit .bot-slot").forEach(function (el) { el.classList.toggle("active", el.getAttribute("data-bot") === s.k); });
-    function add(html, cls, delay) {
-      timers.push(setTimeout(function () { var p = document.createElement("div"); p.className = "msg " + cls; p.innerHTML = html; demo.appendChild(p); }, reduce ? 0 : delay));
-    }
-    add(esc(t[0]), "me", 200);
-    add('<span class="spin" style="--c:' + a.c + '"></span>' + esc(t[1]), "sys", 1100);
-    add('<span class="av">' + robot(s.k) + '</span><span><small style="color:' + a.c + '">' + esc(a[lang()].n) + "</small>" + esc(t[2]) + "</span>", "agent", 2400);
-    if (!reduce) timers.push(setTimeout(function () { scene = (scene + 1) % SCENES.length; playScene(); }, 6500));
-  }
+/* aparecer ao rolar */
+function reveal(){
+  var els=document.querySelectorAll("section .wrap > *");
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}});},{rootMargin:"0px 0px -40px 0px"});
+  els.forEach(function(el){if(el.closest(".hero"))return;el.classList.add("reveal");io.observe(el);});
+}
 
-  // ---------- Idioma ----------
-  function savedLang() { try { return localStorage.getItem("kavah-lang-choice"); } catch (e) { return null; } }
-  function setLang(l, remember) {
-    root.setAttribute("data-lang", l);
-    root.setAttribute("lang", l === "pt" ? "pt-BR" : "en");
-    if (remember) { try { localStorage.setItem("kavah-lang-choice", l); } catch (e) {} }
-    updateLinks(); renderRoster(); renderDetail(); playScene();
-  }
-  function wpp(msg) { return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg); }
-  // Links de pagamento do Stripe: "pt" em reais, "en" em dólar. Enquanto vazio, o botão abre o WhatsApp.
-  var CHECKOUT = {
-    whatsapp: { pt: "https://buy.stripe.com/4gM14n7Edbozb7ScsM3gk00", en: "https://buy.stripe.com/3cIaEX2jTdwH3FqdwQ3gk01" },
-    essencial: { pt: "https://buy.stripe.com/5kQdR91fPbozb7S8cw3gk02", en: "https://buy.stripe.com/8x27sL2jT9gr1xi64o3gk03" },
-    time: { pt: "https://buy.stripe.com/7sY7sL0bL50bfo8dwQ3gk04", en: "https://buy.stripe.com/4gM4gzgaJboz8ZKdwQ3gk05" },
-    premium: { pt: "https://buy.stripe.com/3cIeVdbUtcsD1xiakE3gk06", en: "https://buy.stripe.com/bJedR92jT0JVek4dwQ3gk07" }
-  };
-  function updateLinks() {
-    document.querySelectorAll(".js-buy").forEach(function (a) {
-      var link = (CHECKOUT[a.getAttribute("data-plan")] || {})[lang()];
-      a.href = link || wpp(a.getAttribute("data-" + lang()) || "Hi!");
-      a.target = "_blank"; a.rel = "noopener";
-    });
-    var l = lang();
-    document.querySelectorAll(".js-wpp").forEach(function (a) {
-      a.href = wpp(a.getAttribute("data-" + l) || a.getAttribute("data-en") || "Hi!");
-      a.target = "_blank"; a.rel = "noopener";
-    });
-  }
-  setLang(savedLang() === "en" ? "en" : "pt", false);
-  document.getElementById("lang").addEventListener("click", function () { setLang(lang() === "en" ? "pt" : "en", true); });
-
-  // ---------- Aparecer ao rolar ----------
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
-    document.querySelectorAll("section .wrap > *").forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
-  }
-
-  // ---------- Volta do pagamento ----------
-  if (/[?&]compra=ok/.test(location.search)) {
-    var bar = document.createElement("div");
-    bar.className = "thanks";
-    bar.innerHTML = lang() === "pt"
-      ? "<b>Pagamento recebido!</b> Obrigada por escolher a Kavah Labs. Vamos te chamar no WhatsApp para montar o seu time."
-      : "<b>Payment received!</b> Thank you for choosing Kavah Labs. We'll reach out on WhatsApp to set up your team.";
-    document.body.insertBefore(bar, document.body.firstChild);
-  }
-
-  // ---------- Formulário ----------
-  var form = document.getElementById("form"), note = document.getElementById("form-note");
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var name = document.getElementById("f-name").value.trim();
-    var biz = document.getElementById("f-biz").value.trim();
-    var need = document.getElementById("f-need").value;
-    var pt = lang() === "pt";
-    if (!name) { note.textContent = pt ? "Escreva seu nome." : "Please enter your name."; return; }
-    var msg = pt
-      ? "Oi! Sou " + name + (biz ? " (" + biz + ")" : "") + ". Tenho interesse no plano: " + need + "."
-      : "Hi! I'm " + name + (biz ? " (" + biz + ")" : "") + ". I'm interested in the plan: " + need + ".";
-    window.open(wpp(msg), "_blank", "noopener");
-    note.textContent = pt ? "Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar." : "WhatsApp opened with your message. Just tap send.";
-  });
+/* início */
+var saved=null;try{saved=localStorage.getItem("kv_lang");}catch(e){}
+var q=new URLSearchParams(location.search).get("lang");
+var start=q==="en"||q==="pt"?q:(saved||((navigator.language||"pt").toLowerCase().indexOf("pt")===0?"pt":"en"));
+document.getElementById("phAv").innerHTML=robot("tessa",36);
+teamRow(document.getElementById("heroTeam"),52);
+teamRow(document.getElementById("finalTeam"),52);
+planBots();
+reveal();
+var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(renderMap,200);});
+setLang(start);
 })();

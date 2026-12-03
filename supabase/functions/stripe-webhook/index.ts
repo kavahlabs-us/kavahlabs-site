@@ -7,6 +7,11 @@ const LINKS: Record<string, [string, string]> = {
   plink_1Ui5jSE5g65BHp3Xw15wDtbD: ["essencial", "brl"], plink_1Ui5jTE5g65BHp3Xola8n0UF: ["essencial", "usd"],
   plink_1Ui5jTE5g65BHp3XyJUIFW9z: ["time", "brl"], plink_1Ui5jUE5g65BHp3XgLw3Ygyb: ["time", "usd"],
   plink_1Ui5jVE5g65BHp3X6Zz4cwaG: ["premium", "brl"], plink_1Ui5jWE5g65BHp3XaMb2TwKP: ["premium", "usd"],
+  // dez/2026: plataforma própria com login (premium = Completo)
+  plink_1UiiruE5g65BHp3Xd4C3SOZL: ["whatsapp", "brl"], plink_1UiirvE5g65BHp3Xfl6EVII2: ["whatsapp", "usd"],
+  plink_1UiirwE5g65BHp3XINdDmkAx: ["time", "brl"], plink_1UiirwE5g65BHp3XuImpoK5s: ["time", "usd"],
+  plink_1UiirxE5g65BHp3XbcGYVfvt: ["premium", "brl"], plink_1UiiryE5g65BHp3XFYDaj7r9: ["premium", "usd"],
+  plink_1UiirzE5g65BHp3XYVTaTflV: ["gestao", "brl"], plink_1UiirzE5g65BHp3Xw6oLcYIu: ["gestao", "usd"],
 };
 // Preço da mensalidade -> plano (para trocas de plano feitas depois)
 const PRECOS: Record<string, string> = {
@@ -14,6 +19,10 @@ const PRECOS: Record<string, string> = {
   price_1Ui5iiE5g65BHp3Xa6tVBjA0: "essencial", price_1Ui5iiE5g65BHp3XukdIRUd6: "essencial",
   price_1Ui5ijE5g65BHp3X6oVjI2pO: "time", price_1Ui5ijE5g65BHp3XdrPJk8Xj: "time",
   price_1Ui5ikE5g65BHp3Xm2pfDgy3: "premium", price_1Ui5ikE5g65BHp3XidPoocYf: "premium",
+  price_1Uiir5E5g65BHp3XehKyxWDj: "whatsapp", price_1Uiir5E5g65BHp3XIfc90XP3: "whatsapp",
+  price_1Uiir6E5g65BHp3XFY4PkpFo: "time", price_1Uiir6E5g65BHp3XyvNAd7PZ: "time",
+  price_1Uiir7E5g65BHp3XXCcUWfj5: "premium", price_1Uiir7E5g65BHp3XS4UcQXnR: "premium",
+  price_1Uiir8E5g65BHp3XHlYgRvt3: "gestao", price_1Uiir8E5g65BHp3XKHnyvidR: "gestao",
 };
 const STATUS: Record<string, string> = {
   active: "ativo", trialing: "ativo", past_due: "atrasado", unpaid: "atrasado",
