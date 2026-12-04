@@ -87,6 +87,20 @@ Deno.serve(async (req) => {
   // Verificação do webhook pela Meta
   if (req.method === "GET") {
     const { data } = await db.from("config").select("valor").eq("chave", "ig_verify_token").maybeSingle();
+    // Diagnóstico (só com o token de verificação): mostra a conta e as assinaturas, sem expor o token
+    if (url.searchParams.get("diag") && url.searchParams.get("diag") === data?.valor) {
+      const api = TOKEN_IG ? IG_GRAPH : GRAPH;
+      const q = async (path: string, init?: RequestInit) => {
+        const r = await fetch(`${api}${path}${path.includes("?") ? "&" : "?"}access_token=${TOKEN}`, init);
+        return { status: r.status, body: await r.json().catch(() => null) };
+      };
+      const out: Record<string, unknown> = { tipo_token: TOKEN ? (TOKEN_IG ? "instagram" : "facebook") : "sem token", segredo_app: !!APP_SECRET };
+      out.eu = await q("/me?fields=user_id,username,account_type");
+      out.assinaturas_antes = await q("/me/subscribed_apps");
+      if (url.searchParams.get("assinar") === "1") out.assinar = await q("/me/subscribed_apps?subscribed_fields=comments", { method: "POST" });
+      out.assinaturas = await q("/me/subscribed_apps");
+      return new Response(JSON.stringify(out, null, 2), { headers: { "Content-Type": "application/json" } });
+    }
     if (url.searchParams.get("hub.mode") === "subscribe" && url.searchParams.get("hub.verify_token") === data?.valor) {
       return new Response(url.searchParams.get("hub.challenge") ?? "", { status: 200 });
     }
