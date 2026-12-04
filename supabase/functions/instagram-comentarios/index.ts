@@ -40,7 +40,9 @@ async function conta(igId: string): Promise<Conta | null> {
     const ig = p.instagram_business_account?.id;
     if (ig) contas.set(String(ig), { igId: String(ig), paginaId: String(p.id), paginaToken: p.access_token ?? TOKEN, api: GRAPH });
   }
-  return contas.get(igId) ?? null;
+  // Login unificado (token do usuário do sistema, sem Página): o direct sai pelo próprio Instagram
+  if (!contas.has(igId)) contas.set(igId, { igId, paginaId: igId, paginaToken: TOKEN, api: GRAPH });
+  return contas.get(igId)!;
 }
 
 async function tratarComentario(igId: string, v: Record<string, any>) {
