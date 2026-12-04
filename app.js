@@ -5,7 +5,7 @@ var WHATSAPP="19785957089";
 var CHECKOUT={
   whatsapp:{pt:"https://buy.stripe.com/dRmfZhe2BcsD3FqgJ23gk08",en:"https://buy.stripe.com/4gMcN5bUt9gra3O9gA3gk09"},
   time:{pt:"https://buy.stripe.com/8x2aEXcYx2S3cbW0K43gk0a",en:"https://buy.stripe.com/eVq4gzbUt50bek4gJ23gk0b"},
-  premium:{pt:"https://buy.stripe.com/7sYaEX3nX3W75Ny64o3gk0c",en:"https://buy.stripe.com/7sYeVdaQpgITfo83Wg3gk0d"},
+  premium:{pt:"https://buy.stripe.com/8x2aEX8Ih1NZ4JudwQ3gk0g",en:"https://buy.stripe.com/bJe9AT7Edboz5Ny50k3gk0h"},
   gestao:{pt:"https://buy.stripe.com/aFaeVdbUt78jfo864o3gk0e",en:"https://buy.stripe.com/5kQ14n9Ml1NZek4dwQ3gk0f"}
 };
 

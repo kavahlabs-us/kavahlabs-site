@@ -209,3 +209,11 @@ footer a{color:#CDBFB4}
 .thanks{background:var(--acc);color:#fff;text-align:center;padding:14px 20px;font-size:15px}
 .btn,.lang{white-space:nowrap}
 @media(max-width:560px){.brand small{display:none}.brand{font-size:19px;letter-spacing:.18em}.top .btn.small{padding:9px 14px}.ph-body{min-height:300px}.stats{grid-template-columns:1fr;padding:24px}.stats b{font-size:44px;min-width:76px}.phone{margin-inline:auto}}
+
+.plan .tag{margin:0 0 6px}.plan.hl .tag{color:#E3C3AE}
+.pain{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.3;color:var(--soft);margin:4px 0 6px;min-height:78px}.plan.hl .pain{color:#E9DCD2}
+.plan li b{font-weight:600}
+.plan li.nao{color:var(--mute);border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}.plan li.nao:before{content:"–";color:var(--mute);top:10px}
+.was{margin:16px 0 -10px;font-size:14px;color:#CDBFB4}.was s{opacity:.85}
+.save{background:rgba(227,195,174,.16);border:1px dashed #E3C3AE;border-radius:12px;padding:8px 12px;font-size:14px;color:#F3E6DC;margin:0 0 16px;font-weight:600}
+@media(max-width:960px){.pain{min-height:0}}
