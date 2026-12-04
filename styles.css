@@ -225,3 +225,8 @@ footer a{color:#CDBFB4}
 .launch:hover{background:var(--acc);color:#fff}
 @media(max-width:560px){.launch{font-size:12.5px;padding:8px 12px}}
 .addon .price .de{display:block;font-size:14px;color:var(--mute)}.addon .price .de s{opacity:.8}
+.plug{display:inline-flex;align-items:center;gap:6px;background:var(--dark);color:#F3E6DC;border-radius:30px;padding:5px 12px 5px 6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.plug i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);font-size:12px}
+.addon{border-style:solid;border-color:var(--acc2);background:linear-gradient(135deg,var(--card),#F7EDE6);position:relative}
+.addon:after{content:"";position:absolute;left:-7px;top:50%;width:12px;height:26px;margin-top:-13px;border-radius:4px;background:var(--acc2)}
+.plug-btn{background:var(--acc)}.plug-btn:hover{background:var(--dark)}
