@@ -1,10 +1,13 @@
 // Comentou a palavra no post do Instagram, recebe a mensagem com o link no direct.
-// Webhook do Instagram (API com login do Facebook para Empresas). Segredos: IG_TOKEN (token do usuário do sistema) e IG_APP_SECRET.
+// Webhook do Instagram. Segredos: IG_TOKEN e IG_APP_SECRET.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+// Token do Instagram (começa com "IG") usa graph.instagram.com; token do Facebook (EAA...) usa graph.facebook.com
 const GRAPH = "https://graph.facebook.com/v21.0";
+const IG_GRAPH = "https://graph.instagram.com/v21.0";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-const TOKEN = Deno.env.get("IG_TOKEN") ?? "";
+const TOKEN = (Deno.env.get("IG_TOKEN") ?? "").trim();
+const TOKEN_IG = TOKEN.startsWith("IG");
 const APP_SECRET = Deno.env.get("IG_APP_SECRET") ?? "";
 
 const normal = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/\s+/g, " ").trim();
@@ -19,11 +22,12 @@ async function assinaturaOk(corpo: string, cab: string | null) {
   return v.length === esperado.length && [...v].every((c, i) => c === esperado[i]);
 }
 
-// Descobre a Página do Facebook ligada ao Instagram e o token dela (o direct sai pela Página)
-type Conta = { igId: string; paginaId: string; paginaToken: string };
+// Descobre por onde sai o direct: o próprio Instagram (token IG) ou a Página ligada a ele (token do Facebook)
+type Conta = { igId: string; paginaId: string; paginaToken: string; api: string };
 const contas = new Map<string, Conta>();
 async function conta(igId: string): Promise<Conta | null> {
   if (contas.has(igId)) return contas.get(igId)!;
+  if (TOKEN_IG) return { igId, paginaId: igId, paginaToken: TOKEN, api: IG_GRAPH };
   const campos = "id,access_token,instagram_business_account{id}";
   let lista: any[] = [];
   const r = await (await fetch(`${GRAPH}/me/accounts?fields=${campos}&limit=100&access_token=${TOKEN}`)).json();
@@ -34,7 +38,7 @@ async function conta(igId: string): Promise<Conta | null> {
   }
   for (const p of lista) {
     const ig = p.instagram_business_account?.id;
-    if (ig) contas.set(String(ig), { igId: String(ig), paginaId: String(p.id), paginaToken: p.access_token ?? TOKEN });
+    if (ig) contas.set(String(ig), { igId: String(ig), paginaId: String(p.id), paginaToken: p.access_token ?? TOKEN, api: GRAPH });
   }
   return contas.get(igId) ?? null;
 }
@@ -60,7 +64,7 @@ async function tratarComentario(igId: string, v: Record<string, any>) {
   if (dup) return;
 
   let erro: string | null = c ? null : `conta do Instagram ${igId} não encontrada no token`;
-  const r = erro ? null : await fetch(`${GRAPH}/${c!.paginaId}/messages`, {
+  const r = erro ? null : await fetch(`${c!.api}/${c!.paginaId}/messages`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${c!.paginaToken}` },
     body: JSON.stringify({ recipient: { comment_id: comentarioId }, message: { text: regra.mensagem } }),
@@ -68,7 +72,7 @@ async function tratarComentario(igId: string, v: Record<string, any>) {
   if (r && !r.ok) erro = (await r.text()).slice(0, 500);
 
   if (!erro && regra.resposta_publica) {
-    await fetch(`${GRAPH}/${comentarioId}/replies`, {
+    await fetch(`${c!.api}/${comentarioId}/replies`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${c!.paginaToken}` },
       body: JSON.stringify({ message: regra.resposta_publica }),
