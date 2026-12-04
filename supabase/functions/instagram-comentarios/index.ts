@@ -95,10 +95,17 @@ Deno.serve(async (req) => {
         return { status: r.status, body: await r.json().catch(() => null) };
       };
       const out: Record<string, unknown> = { tipo_token: TOKEN ? (TOKEN_IG ? "instagram" : "facebook") : "sem token", segredo_app: !!APP_SECRET };
-      out.eu = await q("/me?fields=user_id,username,account_type");
-      out.assinaturas_antes = await q("/me/subscribed_apps");
-      if (url.searchParams.get("assinar") === "1") out.assinar = await q("/me/subscribed_apps?subscribed_fields=comments", { method: "POST" });
-      out.assinaturas = await q("/me/subscribed_apps");
+      const ig = url.searchParams.get("ig") ?? "17841463862634350";
+      out.eu = await q("/me?fields=id,name");
+      out.permissoes = await q("/me/permissions");
+      out.paginas = await q("/me/accounts?fields=id,name,instagram_business_account{id,username}");
+      out.instagram = await q(`/${ig}?fields=id,username`);
+      out.assinaturas_antes = await q(`/${ig}/subscribed_apps`);
+      if (url.searchParams.get("assinar") === "1") out.assinar = await q(`/${ig}/subscribed_apps?subscribed_fields=comments`, { method: "POST" });
+      out.assinaturas = await q(`/${ig}/subscribed_apps`);
+      // tira tokens de página da resposta
+      const p = (out.paginas as any)?.body?.data;
+      if (Array.isArray(p)) p.forEach((x: any) => delete x.access_token);
       return new Response(JSON.stringify(out, null, 2), { headers: { "Content-Type": "application/json" } });
     }
     if (url.searchParams.get("hub.mode") === "subscribe" && url.searchParams.get("hub.verify_token") === data?.valor) {
