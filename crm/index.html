@@ -71,8 +71,9 @@ dl{margin:0;font-size:14px}dt{color:var(--mute);font-size:12px;margin-top:10px}d
 <section id="login" hidden>
   <div class="lbox">
     <h1>CRM <em style="color:var(--acc)">Kavah</em></h1>
-    <p>Entre com o seu e-mail da Kavah. Você recebe um link (ou código) para acessar.</p>
-    <form id="fEmail"><input id="email" type="email" placeholder="brenda@kavahlabs.com" required autocomplete="email"><button class="btn" style="width:100%;margin-top:10px">Enviar link de acesso</button></form>
+    <p>Entre com o seu e-mail e senha da Kavah.</p>
+    <form id="fSenha"><input id="email" type="email" placeholder="brenda@kavahlabs.com" required autocomplete="username"><input id="senha" type="password" placeholder="Senha" required autocomplete="current-password" style="margin-top:10px"><button class="btn" style="width:100%;margin-top:10px">Entrar</button></form>
+    <button type="button" id="usarLink" class="btn ghost" style="width:100%;margin-top:10px">Sem senha? Receber link por e-mail</button>
     <form id="fCodigo" hidden style="margin-top:14px"><label>Ou digite o código do e-mail</label><input id="codigo" inputmode="numeric" autocomplete="one-time-code" placeholder="123456"><button class="btn ghost" style="width:100%;margin-top:10px">Entrar com o código</button></form>
     <div class="msg" id="lmsg"></div>
   </div>
@@ -84,6 +85,7 @@ dl{margin:0;font-size:14px}dt{color:var(--mute);font-size:12px;margin-top:10px}d
       <div class="brand">KAVAH<small>CRM</small></div>
       <input id="busca" placeholder="Buscar nome, e-mail, telefone…">
       <button class="btn sm" id="novo">+ Novo lead</button>
+      <button class="btn ghost sm" id="minhaSenha">Senha</button>
       <button class="btn ghost sm" id="sair">Sair</button>
     </div>
   </header>
@@ -119,12 +121,19 @@ async function iniciar(){
   if(r.data.session) return entrar();
   $("login").hidden=false;
 }
-$("fEmail").onsubmit=async function(e){
+$("fSenha").onsubmit=async function(e){
   e.preventDefault();
+  $("lmsg").textContent="Entrando…";
+  var r=await sb.auth.signInWithPassword({email:$("email").value.trim().toLowerCase(),password:$("senha").value});
+  if(r.error){$("lmsg").textContent=/invalid/i.test(r.error.message)?"E-mail ou senha errados. Se ainda não criou senha, use o link por e-mail.":"Não deu certo: "+r.error.message;return;}
+  entrar();
+};
+$("usarLink").onclick=async function(){
   var em=$("email").value.trim().toLowerCase();
+  if(!em){$("lmsg").textContent="Digite o seu e-mail primeiro.";return;}
   $("lmsg").textContent="Enviando…";
   var r=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+"/crm/"}});
-  if(r.error){$("lmsg").textContent="Não deu certo: "+r.error.message;return;}
+  if(r.error){$("lmsg").textContent=/rate limit/i.test(r.error.message)?"Muitos e-mails em pouco tempo. Espere uns minutos ou entre com a senha.":"Não deu certo: "+r.error.message;return;}
   $("lmsg").textContent="Pronto! Abra o e-mail e toque no link. Se vier um código, digite abaixo.";
   $("fCodigo").hidden=false;
 };
@@ -136,6 +145,15 @@ $("fCodigo").onsubmit=async function(e){
 };
 sb.auth.onAuthStateChange(function(ev){if(ev==="SIGNED_IN"&&$("app").hidden)entrar();});
 $("sair").onclick=async function(){await sb.auth.signOut();location.reload();};
+$("minhaSenha").onclick=function(){
+  aberto=null;var g=$("gaveta");
+  g.innerHTML='<div class="gh"><h2>Sua senha</h2><button class="x" id="fechar">×</button></div><form class="sec" id="fNovaSenha"><p style="margin:0;color:var(--soft)">Crie uma senha para entrar sem precisar do link por e-mail.</p><label>Nova senha</label><input type="password" name="s1" minlength="8" required autocomplete="new-password"><label>Repita a senha</label><input type="password" name="s2" minlength="8" required autocomplete="new-password"><div style="margin-top:14px"><button class="btn sm">Salvar senha</button><span class="saved" id="senhaOk"></span></div></form>';
+  g.classList.add("on");$("fundo").classList.add("on");$("fechar").onclick=fechar;
+  $("fNovaSenha").onsubmit=async function(e){e.preventDefault();
+    if(this.s1.value!==this.s2.value){$("senhaOk").textContent="As senhas não são iguais.";return;}
+    var r=await sb.auth.updateUser({password:this.s1.value});
+    $("senhaOk").textContent=r.error?("Não salvou: "+r.error.message):"Senha salva ✓";};
+};
 
 async function entrar(){
   $("login").hidden=true;
