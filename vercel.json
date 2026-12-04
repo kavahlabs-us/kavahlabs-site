@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/us", "destination": "/?lang=en", "permanent": false },
+    { "source": "/en", "destination": "/?lang=en", "permanent": false },
+    { "source": "/br", "destination": "/?lang=pt", "permanent": false },
+    { "source": "/pt", "destination": "/?lang=pt", "permanent": false }
+  ]
+}
