@@ -1,8 +1,8 @@
 // Comentou a palavra no post do Instagram, recebe a mensagem com o link no direct.
-// Webhook do Instagram (API com login do Instagram). Segredos: IG_TOKEN e IG_APP_SECRET.
+// Webhook do Instagram (API com login do Facebook para Empresas). Segredos: IG_TOKEN (token do usuário do sistema) e IG_APP_SECRET.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const GRAPH = "https://graph.instagram.com/v21.0";
+const GRAPH = "https://graph.facebook.com/v21.0";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const TOKEN = Deno.env.get("IG_TOKEN") ?? "";
 const APP_SECRET = Deno.env.get("IG_APP_SECRET") ?? "";
@@ -19,22 +19,33 @@ async function assinaturaOk(corpo: string, cab: string | null) {
   return v.length === esperado.length && [...v].every((c, i) => c === esperado[i]);
 }
 
-let meuId: string | null = null;
-async function contaId() {
-  if (meuId) return meuId;
-  const r = await fetch(`${GRAPH}/me?fields=user_id,username&access_token=${TOKEN}`);
-  const j = await r.json();
-  meuId = String(j.user_id ?? j.id ?? "");
-  return meuId;
+// Descobre a Página do Facebook ligada ao Instagram e o token dela (o direct sai pela Página)
+type Conta = { igId: string; paginaId: string; paginaToken: string };
+const contas = new Map<string, Conta>();
+async function conta(igId: string): Promise<Conta | null> {
+  if (contas.has(igId)) return contas.get(igId)!;
+  const campos = "id,access_token,instagram_business_account{id}";
+  let lista: any[] = [];
+  const r = await (await fetch(`${GRAPH}/me/accounts?fields=${campos}&limit=100&access_token=${TOKEN}`)).json();
+  if (Array.isArray(r.data)) lista = r.data;
+  else {
+    const eu = await (await fetch(`${GRAPH}/me?fields=${campos}&access_token=${TOKEN}`)).json();
+    if (eu?.id) lista = [{ ...eu, access_token: eu.access_token ?? TOKEN }];
+  }
+  for (const p of lista) {
+    const ig = p.instagram_business_account?.id;
+    if (ig) contas.set(String(ig), { igId: String(ig), paginaId: String(p.id), paginaToken: p.access_token ?? TOKEN });
+  }
+  return contas.get(igId) ?? null;
 }
 
-async function tratarComentario(v: Record<string, any>) {
+async function tratarComentario(igId: string, v: Record<string, any>) {
   const comentarioId = String(v.id ?? "");
   const texto = String(v.text ?? "");
   const de = v.from ?? {};
   if (!comentarioId || !texto) return;
-  const eu = await contaId();
-  if (de.id && String(de.id) === eu) return; // não responde a si mesma
+  if (de.id && String(de.id) === igId) return; // não responde a si mesma
+  const c = await conta(igId);
 
   const { data: regras } = await db.from("ig_regras").select("palavra, mensagem, resposta_publica").eq("ativo", true);
   const t = ` ${normal(texto)} `;
@@ -48,18 +59,18 @@ async function tratarComentario(v: Record<string, any>) {
   });
   if (dup) return;
 
-  let erro: string | null = null;
-  const r = await fetch(`${GRAPH}/${eu}/messages`, {
+  let erro: string | null = c ? null : `conta do Instagram ${igId} não encontrada no token`;
+  const r = erro ? null : await fetch(`${GRAPH}/${c!.paginaId}/messages`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${TOKEN}` },
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${c!.paginaToken}` },
     body: JSON.stringify({ recipient: { comment_id: comentarioId }, message: { text: regra.mensagem } }),
   });
-  if (!r.ok) erro = (await r.text()).slice(0, 500);
+  if (r && !r.ok) erro = (await r.text()).slice(0, 500);
 
   if (!erro && regra.resposta_publica) {
     await fetch(`${GRAPH}/${comentarioId}/replies`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${TOKEN}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${c!.paginaToken}` },
       body: JSON.stringify({ message: regra.resposta_publica }),
     }).catch(() => {});
   }
@@ -88,7 +99,7 @@ Deno.serve(async (req) => {
   const tarefas: Promise<void>[] = [];
   for (const entry of ev.entry ?? []) {
     for (const ch of entry.changes ?? []) {
-      if (ch.field === "comments" || ch.field === "live_comments") tarefas.push(tratarComentario(ch.value ?? {}));
+      if (ch.field === "comments" || ch.field === "live_comments") tarefas.push(tratarComentario(String(entry.id ?? ""), ch.value ?? {}));
     }
   }
   await Promise.allSettled(tarefas);
