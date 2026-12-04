@@ -98,6 +98,21 @@ Deno.serve(async (req) => {
       };
       const out: Record<string, unknown> = { tipo_token: TOKEN ? (TOKEN_IG ? "instagram" : "facebook") : "sem token", segredo_app: !!APP_SECRET };
       const ig = url.searchParams.get("ig") ?? "17841463862634350";
+      // Chamadas de teste exigidas pela Meta antes da análise do app (uma por permissão)
+      if (url.searchParams.get("testes") === "1") {
+        const t: Record<string, unknown> = {};
+        t.instagram_basic = await q(`/${ig}?fields=id,username,followers_count,media_count`);
+        const midias = await q(`/${ig}/media?fields=id,caption,timestamp&limit=3`);
+        t.midias = { status: midias.status, total: (midias.body as any)?.data?.length ?? 0, erro: (midias.body as any)?.error?.message };
+        const m = (midias.body as any)?.data?.[0]?.id;
+        t.instagram_manage_comments = m ? await q(`/${m}/comments?fields=id,text,username`) : "sem post";
+        t.instagram_content_publish = await q(`/${ig}/content_publishing_limit?fields=quota_usage,config`);
+        t.instagram_manage_messages = await q(`/${ig}/conversations?platform=instagram&limit=1`);
+        t.ads_read = await q(`/me/adaccounts?fields=id,name`);
+        const contaAds = (t.ads_read as any)?.body?.data?.[0]?.id;
+        t.ads_management = contaAds ? await q(`/${contaAds}/campaigns?fields=id,name,status&limit=1`) : "sem conta de anúncios ligada";
+        return new Response(JSON.stringify(t, null, 2), { headers: { "Content-Type": "application/json" } });
+      }
       out.eu = await q("/me?fields=id,name");
       out.permissoes = await q("/me/permissions");
       out.paginas = await q("/me/accounts?fields=id,name,instagram_business_account{id,username}");
