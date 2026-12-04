@@ -6,7 +6,8 @@ var CHECKOUT={
   whatsapp:{pt:"https://buy.stripe.com/dRmfZhe2BcsD3FqgJ23gk08",en:"https://buy.stripe.com/4gMcN5bUt9gra3O9gA3gk09"},
   time:{pt:"https://buy.stripe.com/8x2aEXcYx2S3cbW0K43gk0a",en:"https://buy.stripe.com/eVq4gzbUt50bek4gJ23gk0b"},
   premium:{pt:"https://buy.stripe.com/8x2aEX8Ih1NZ4JudwQ3gk0g",en:"https://buy.stripe.com/bJe9AT7Edboz5Ny50k3gk0h"},
-  gestao:{pt:"https://buy.stripe.com/aFaeVdbUt78jfo864o3gk0e",en:"https://buy.stripe.com/5kQ14n9Ml1NZek4dwQ3gk0f"}
+  gestao:{pt:"https://buy.stripe.com/aFaeVdbUt78jfo864o3gk0e",en:"https://buy.stripe.com/5kQ14n9Ml1NZek4dwQ3gk0f"},
+  site:{pt:"https://buy.stripe.com/5kQ5kDgaJ78j5Ny78s3gk0i",en:"https://buy.stripe.com/5kQcN51fPboz0te1O83gk0j"}
 };
 
 /* cada agente: cor, acessório do robô e textos */

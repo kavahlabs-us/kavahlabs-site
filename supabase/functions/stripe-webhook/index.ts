@@ -14,6 +14,8 @@ const LINKS: Record<string, [string, string]> = {
   plink_1UiirzE5g65BHp3XYVTaTflV: ["gestao", "brl"], plink_1UiirzE5g65BHp3Xw6oLcYIu: ["gestao", "usd"],
   // Completo com sistema de gestão incluso
   plink_1UikBPE5g65BHp3X9N2rJACe: ["premium", "brl"], plink_1UikBQE5g65BHp3XWJl2kqxf: ["premium", "usd"],
+  // Site profissional
+  plink_1UimLfE5g65BHp3XZENQ7sgu: ["site", "brl"], plink_1UimLfE5g65BHp3XxEI5om1z: ["site", "usd"],
 };
 // Preço da mensalidade -> plano (para trocas de plano feitas depois)
 const PRECOS: Record<string, string> = {
@@ -26,6 +28,7 @@ const PRECOS: Record<string, string> = {
   price_1Uiir7E5g65BHp3XXCcUWfj5: "premium", price_1Uiir7E5g65BHp3XS4UcQXnR: "premium",
   price_1Uiir8E5g65BHp3XHlYgRvt3: "gestao", price_1Uiir8E5g65BHp3XKHnyvidR: "gestao",
   price_1UikBHE5g65BHp3XK2UKS0sZ: "premium", price_1UikBIE5g65BHp3XpThCR0ZA: "premium",
+  price_1UimLWE5g65BHp3Xa0r26vmu: "site", price_1UimLVE5g65BHp3X2bh1faQe: "site",
 };
 const STATUS: Record<string, string> = {
   active: "ativo", trialing: "ativo", past_due: "atrasado", unpaid: "atrasado",

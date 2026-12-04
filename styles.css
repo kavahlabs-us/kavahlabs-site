@@ -224,3 +224,4 @@ footer a{color:#CDBFB4}
 .launch .arr{margin-left:6px;color:#E3C3AE}
 .launch:hover{background:var(--acc);color:#fff}
 @media(max-width:560px){.launch{font-size:12.5px;padding:8px 12px}}
+.addon .price .de{display:block;font-size:14px;color:var(--mute)}.addon .price .de s{opacity:.8}
