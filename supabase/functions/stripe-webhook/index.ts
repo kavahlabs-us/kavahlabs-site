@@ -18,6 +18,10 @@ const LINKS: Record<string, [string, string]> = {
   plink_1UimS7E5g65BHp3XKDmc50gr: ["premium", "brl"], plink_1UimS8E5g65BHp3XRl8nhoUH: ["premium", "usd"],
   // Site profissional
   plink_1UimLfE5g65BHp3XZENQ7sgu: ["site", "brl"], plink_1UimLfE5g65BHp3XxEI5om1z: ["site", "usd"],
+  // Recepcionista de voz (Ava)
+  plink_1UjJ20E5g65BHp3XzfszidjQ: ["voz", "brl"], plink_1UjJ1zE5g65BHp3XMLPE8PgJ: ["voz", "usd"],
+  // Completo com recepcionista de voz (dez/2026)
+  plink_1UjJ22E5g65BHp3XBhPn5buA: ["premium", "brl"], plink_1UjJ21E5g65BHp3XTXWwA2XX: ["premium", "usd"],
 };
 // Preço da mensalidade -> plano (para trocas de plano feitas depois)
 const PRECOS: Record<string, string> = {
@@ -32,6 +36,8 @@ const PRECOS: Record<string, string> = {
   price_1UikBHE5g65BHp3XK2UKS0sZ: "premium", price_1UikBIE5g65BHp3XpThCR0ZA: "premium",
   price_1UimLWE5g65BHp3Xa0r26vmu: "site", price_1UimLVE5g65BHp3X2bh1faQe: "site",
   price_1UimRwE5g65BHp3XTFMw3K97: "premium", price_1UimRxE5g65BHp3XF8kWQaeH: "premium",
+  price_1UjJ1iE5g65BHp3XmslDuZbz: "voz", price_1UjJ1iE5g65BHp3XiEu4vdLX: "voz",
+  price_1UjJ1kE5g65BHp3X7hbfKYIf: "premium", price_1UjJ1kE5g65BHp3XpQvnGO1A: "premium",
 };
 const STATUS: Record<string, string> = {
   active: "ativo", trialing: "ativo", past_due: "atrasado", unpaid: "atrasado",

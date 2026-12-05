@@ -5,7 +5,8 @@ var WHATSAPP="19785957089";
 var CHECKOUT={
   whatsapp:{pt:"https://buy.stripe.com/dRmfZhe2BcsD3FqgJ23gk08",en:"https://buy.stripe.com/4gMcN5bUt9gra3O9gA3gk09"},
   time:{pt:"https://buy.stripe.com/8x2aEXcYx2S3cbW0K43gk0a",en:"https://buy.stripe.com/eVq4gzbUt50bek4gJ23gk0b"},
-  premium:{pt:"https://buy.stripe.com/eVq8wP0bLakvb7SboI3gk0k",en:"https://buy.stripe.com/5kQ9AT9MlgIT1xi8cw3gk0l"},
+  voz:{pt:"https://buy.stripe.com/6oUcN50bL8cn0tecsM3gk0n",en:"https://buy.stripe.com/6oUbJ1e2BdwH7VG3Wg3gk0m"},
+  premium:{pt:"https://buy.stripe.com/6oU28r2jTboz5Ny0K43gk0p",en:"https://buy.stripe.com/9B600je2B8cn3Fq1O83gk0o"},
   gestao:{pt:"https://buy.stripe.com/aFaeVdbUt78jfo864o3gk0e",en:"https://buy.stripe.com/5kQ14n9Ml1NZek4dwQ3gk0f"},
   site:{pt:"https://buy.stripe.com/5kQ5kDgaJ78j5Ny78s3gk0i",en:"https://buy.stripe.com/5kQcN51fPboz0te1O83gk0j"}
 };
@@ -78,6 +79,8 @@ var AGENTS=[
   a:{pt:["“Monta a pauta da reunião”"],en:["“Build the meeting agenda”"]}}
 ];
 var BY={};AGENTS.forEach(function(a){BY[a.id]=a;});
+/* Ava, a recepcionista de voz: aparece nos planos, fora do time de 8 */
+BY.ava={id:"ava",n:"Ava",c:"#5F7A94",acc:"wave"};
 
 function acc(t,c){
   switch(t){
@@ -88,6 +91,7 @@ function acc(t,c){
     case"pen":return '<path d="M66 84l14-18 4 3-14 18-5 1z" fill="#3A2E28"/>';
     case"chart":return '<rect x="64" y="70" width="5" height="12" fill="'+c+'"/><rect x="71" y="64" width="5" height="18" fill="'+c+'"/><rect x="78" y="60" width="5" height="22" fill="'+c+'"/>';
     case"coin":return '<circle cx="74" cy="73" r="9" fill="#E3B85C"/><text x="74" y="77" font-size="11" text-anchor="middle" fill="#8C6E3F" font-family="sans-serif" font-weight="700">$</text>';
+    case"wave":return '<path d="M66 64q6 9 0 18M72 60q9 13 0 26M78 56q12 17 0 34" fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round"/>';
     case"clip":return '<rect x="64" y="62" width="18" height="22" rx="2" fill="#FFFDFA" stroke="#3A2E28" stroke-width="2"/><path d="M68 70h10M68 75h10M68 80h6" stroke="'+c+'" stroke-width="2"/>';
   }return"";
 }
