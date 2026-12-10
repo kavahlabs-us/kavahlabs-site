@@ -6,7 +6,7 @@ Site da Kavah Labs (kavahlabs.com), em inglês (principal) e português.
 
 - `index.html` — a página inteira. Cada texto aparece duas vezes: `<span lang="en">` e `<span lang="pt">`. Para mudar um texto, mude nos dois.
 - `styles.css` — cores, fontes e layout (preto, prata e dourado).
-- `app.js` — o botão EN/PT (o site abre sempre em inglês; o português só aparece se a pessoa tocar no botão) e os botões de WhatsApp. O número fica na linha `WHATSAPP`.
+- `app.js` — idioma e botões de WhatsApp. Não há botão de idioma visível: a versão é escolhida pelo link. kavahlabs.com/br abre em português com preços em reais; kavahlabs.com/us abre em inglês com preços em dólar. Sem link específico, segue o idioma do navegador. O número fica na linha `WHATSAPP`.
 - `assets/` — logo, ícones e imagem de compartilhamento.
 
 ## Publicação
