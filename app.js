@@ -6,7 +6,7 @@ var CHECKOUT={
   whatsapp:{pt:"https://buy.stripe.com/dRmfZhe2BcsD3FqgJ23gk08",en:"https://buy.stripe.com/4gMcN5bUt9gra3O9gA3gk09"},
   time:{pt:"https://buy.stripe.com/8x2aEXcYx2S3cbW0K43gk0a",en:"https://buy.stripe.com/eVq4gzbUt50bek4gJ23gk0b"},
   voz:{pt:"https://buy.stripe.com/6oUcN50bL8cn0tecsM3gk0n",en:"https://buy.stripe.com/6oUbJ1e2BdwH7VG3Wg3gk0m"},
-  premium:{pt:"https://buy.stripe.com/6oU28r2jTboz5Ny0K43gk0p",en:"https://buy.stripe.com/9B600je2B8cn3Fq1O83gk0o"},
+  premium:{pt:"https://buy.stripe.com/eVq8wP0bLakvb7SboI3gk0k",en:"https://buy.stripe.com/5kQ9AT9MlgIT1xi8cw3gk0l"},
   gestao:{pt:"https://buy.stripe.com/aFaeVdbUt78jfo864o3gk0e",en:"https://buy.stripe.com/5kQ14n9Ml1NZek4dwQ3gk0f"},
   site:{pt:"https://buy.stripe.com/5kQ5kDgaJ78j5Ny78s3gk0i",en:"https://buy.stripe.com/5kQcN51fPboz0te1O83gk0j"}
 };
