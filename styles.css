@@ -247,3 +247,6 @@ footer a{color:#CDBFB4}
 .bl.voce{align-self:stretch;max-width:none;background:var(--dark);color:var(--cream);text-align:left}.bl.voce small{color:#E3C3AE}
 @media(max-width:1000px){.svs{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.svs{grid-template-columns:1fr}.sv{padding:20px}}
+
+.sv .sv-setup{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+@media(max-width:560px){#heroTeam,#finalTeam{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px}}

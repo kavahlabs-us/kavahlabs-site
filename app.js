@@ -21,7 +21,7 @@ var AGENTS=[
   e:{pt:["Respostas na hora, no WhatsApp","Resumos e alertas do que precisa de você","Tarefas anotadas na sua agenda"],en:["Instant answers on WhatsApp","Summaries and alerts on what needs you","Tasks saved to your planner"]},
   q:{pt:"Sempre que você chamar",en:"Whenever you call"},
   a:{pt:["“Como foram as vendas?”","“Anota pra mim…”","“O que falta essa semana?”"],en:["“How were sales?”","“Note this…”","“What's left this week?”"]}},
- {id:"tellu",n:"Tellu",c:"#B5836A",acc:"headset",
+ {id:"luisa",n:"Luísa",c:"#B5836A",acc:"headset",
   r:{pt:"Atendimento",en:"Customer service"},
   d:{pt:"A única que fala com os seus clientes. Atende no WhatsApp 24h, mostra produtos e fecha pedidos.",en:"The only one who talks to your customers. Serves on WhatsApp 24/7, shows products and closes orders."},
   p:{pt:["Catálogo, preços e políticas da loja","Tom de voz da sua marca","Quem da equipe chamar em cada caso"],en:["Catalog, prices and store policies","Your brand's tone of voice","Who on your team to call for each case"]},
@@ -152,10 +152,10 @@ function renderDuo(){
   var a=document.getElementById("duoA"),b=document.getElementById("duoB");if(!a)return;
   if(lang==="pt"){
     a.innerHTML=phone("tessa","você → coordenadora",[["eu","Tem cliente esperando a gente?"],["ela","Sim, 2: uma troca de tamanho e um pedido de atacado. Quer que eu te mande os contatos?"]]);
-    b.innerHTML=phone("tellu","cliente → atendente",[["eu","Oi! Tem a legging preta no P?"],["ela","Oi! Tem sim 😊 Quer que eu te mande as fotos e o link para finalizar?"]]);
+    b.innerHTML=phone("luisa","cliente → atendente",[["eu","Oi! Tem a legging preta no P?"],["ela","Oi! Tem sim 😊 Quer que eu te mande as fotos e o link para finalizar?"]]);
   }else{
     a.innerHTML=phone("tessa","you → coordinator",[["eu","Is any customer waiting for us?"],["ela","Yes, 2: a size exchange and a wholesale request. Want their contacts?"]]);
-    b.innerHTML=phone("tellu","customer → service agent",[["eu","Hi! Do you have the black leggings in S?"],["ela","Hi! Yes we do 😊 Want photos and the link to check out?"]]);
+    b.innerHTML=phone("luisa","customer → service agent",[["eu","Hi! Do you have the black leggings in S?"],["ela","Hi! Yes we do 😊 Want photos and the link to check out?"]]);
   }
 }
 
@@ -176,7 +176,7 @@ function renderMap(){
   var html='<div style="position:relative">'+out;
   function node(id,x,y,s,big){var a=BY[id];return '<div style="position:absolute;left:'+(x/W*100)+'%;top:'+(y/H*100)+'%;transform:translate(-50%,-50%);text-align:center;width:'+(big?160:130)+'px">'+robot(id,s)+'<div style="font-family:Cormorant Garamond,serif;font-size:'+(big?26:20)+'px;line-height:1.1;margin-top:4px">'+a.n+'</div><div style="font-size:12px;color:#8A7B70">'+T(a.r)+'</div></div>';}
   html+=node("tessa",cx,cy,92,true);
-  html+=node("tellu",cx+250,cy,64);
+  html+=node("luisa",cx+250,cy,64);
   pts.forEach(function(p){html+=node(p.id,p.x,p.y,56);});
   html+='</div>';
   box.innerHTML=html;
@@ -214,7 +214,7 @@ function reveal(){
 /* início */
 /* sem nada no link: português com dólar. /us = inglês. /br (lang=pt) = português com real */
 var q=new URLSearchParams(location.search).get("lang");
-document.getElementById("phAv").innerHTML=robot("tellu",36);
+document.getElementById("phAv").innerHTML=robot("luisa",36);
 teamRow(document.getElementById("heroTeam"),52);
 teamRow(document.getElementById("finalTeam"),52);
 planBots();
