@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/eua",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/us",
       "destination": "/?lang=en",
       "permanent": false

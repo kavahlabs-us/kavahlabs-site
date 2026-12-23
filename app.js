@@ -107,18 +107,20 @@ function robot(id,size){
     acc(a.acc,c)+'</svg></span>';
 }
 
-var lang="pt";
+var lang="pt",moeda="usd";
 function T(o){return o[lang]||o.pt;}
 
 /* topo: idioma */
-function setLang(l){
-  lang=l;document.documentElement.setAttribute("data-lang",l);
+/* versão: "eua" (português, dólar), "br" (português, real), "us" (inglês, dólar) */
+function setLang(l,m){
+  lang=l;moeda=l==="en"?"usd":m;document.documentElement.setAttribute("data-moeda",moeda);
+  document.documentElement.setAttribute("data-lang",l);
   document.documentElement.lang=l==="pt"?"pt-BR":"en";
-  try{localStorage.setItem("kv_lang",l);}catch(e){}
+  try{localStorage.setItem("kv_versao",l==="en"?"us":moeda==="brl"?"br":"eua");}catch(e){}
   updateLinks();renderDetail(cur,true);renderMap();renderDuo();restartHero();
 }
 function updateLinks(){
-  document.querySelectorAll(".js-buy").forEach(function(b){var p=CHECKOUT[b.dataset.plan];if(p){b.href=p[lang];b.target="_blank";b.rel="noopener";}});
+  document.querySelectorAll(".js-buy").forEach(function(b){var p=CHECKOUT[b.dataset.plan];if(p){b.href=moeda==="brl"?p.pt:p.en+"?locale="+(lang==="pt"?"pt-BR":"en");b.target="_blank";b.rel="noopener";}});
   document.querySelectorAll(".js-wpp").forEach(function(b){b.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(b.dataset[lang]||"");b.target="_blank";b.rel="noopener";});
 }
 
@@ -127,14 +129,16 @@ function teamRow(el,size){if(!el)return;el.innerHTML=AGENTS.map(function(a){retu
 function planBots(){document.querySelectorAll("[data-bots]").forEach(function(el){el.innerHTML=el.dataset.bots.split(",").map(function(id){return robot(id,34);}).join("");});}
 
 /* conversa do herói */
-var HERO={pt:[["eu","Bom dia! Como foram as vendas ontem?"],["ela","Bom dia! Ontem foram 7 pedidos. 2 ainda esperam envio, a Olívia já avisou a equipe."],["eu","Chegaram 10 tops pretos M"],["ela","Pronto: a Olívia somou 10 ao estoque e o site já está atualizado."],["ela","E a Tellu está com 1 cliente pedindo troca, esperando vocês."]],
-          en:[["eu","Morning! How were sales yesterday?"],["ela","Morning! 7 orders yesterday. 2 are waiting to ship, Olívia already told the team."],["eu","10 black tops size M arrived"],["ela","Done: Olívia added 10 to stock and the store is updated."],["ela","Also, Tellu has 1 customer asking for a return, waiting for you."]]};
+var HERO={
+  eua:[["eu","Hi! Do you have an opening this Saturday?"],["ela","Hi! Yes, 9am or 1pm. Which one works better for you?"],["eu","9am please"],["ela","Done! Saturday at 9am. I'll remind you the day before."],["voce","Novo horário marcado: sábado, 9h. Cliente nova, conversa em inglês."]],
+  br:[["eu","Oi! Tem horário no sábado?"],["ela","Oi! Tenho às 9h e às 13h. Qual fica melhor para você?"],["eu","9h"],["ela","Marcado! Sábado, às 9h. Eu te lembro um dia antes."],["voce","Novo horário marcado: sábado, 9h. Cliente nova."]],
+  us:[["eu","Hi! Do you have an opening this Saturday?"],["ela","Hi! Yes, 9am or 1pm. Which one works better for you?"],["eu","9am please"],["ela","Done! Saturday at 9am. I'll remind you the day before."],["voce","New booking: Saturday, 9am. New customer."]]};
 var heroT=[];
 function restartHero(){
   heroT.forEach(clearTimeout);heroT=[];
   var box=document.getElementById("heroChat");if(!box)return;
-  var msgs=HERO[lang];
-  box.innerHTML=msgs.map(function(m){return '<div class="bl '+m[0]+'">'+(m[0]==="ela"?'<small>Tessa</small>':'')+m[1]+'</div>';}).join("");
+  var msgs=HERO[lang==="en"?"us":moeda==="brl"?"br":"eua"];
+  box.innerHTML=msgs.map(function(m){return '<div class="bl '+m[0]+'">'+(m[0]==="voce"?'<small>'+(lang==="pt"?"Aviso para você":"Your alert")+'</small>':'')+m[1]+'</div>';}).join("");
   var els=box.querySelectorAll(".bl");
   var red=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
   els.forEach(function(e,i){if(red){e.classList.add("on");}else heroT.push(setTimeout(function(){e.classList.add("on");},400+i*1100));});
@@ -197,7 +201,6 @@ function renderDetail(id,quiet){
 
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-ag]");if(b){renderDetail(b.dataset.ag);return;}
-  if(e.target.closest("#lang")){setLang(lang==="pt"?"en":"pt");}
 });
 
 /* aparecer ao rolar */
@@ -209,14 +212,13 @@ function reveal(){
 }
 
 /* início */
-var saved=null;try{saved=localStorage.getItem("kv_lang");}catch(e){}
+/* sem nada no link: português com dólar. /us = inglês. /br (lang=pt) = português com real */
 var q=new URLSearchParams(location.search).get("lang");
-var start=q==="en"||q==="pt"?q:(saved||((navigator.language||"pt").toLowerCase().indexOf("pt")===0?"pt":"en"));
-document.getElementById("phAv").innerHTML=robot("tessa",36);
+document.getElementById("phAv").innerHTML=robot("tellu",36);
 teamRow(document.getElementById("heroTeam"),52);
 teamRow(document.getElementById("finalTeam"),52);
 planBots();
 reveal();
 var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(renderMap,200);});
-setLang(start);
+setLang(q==="en"?"en":"pt",q==="pt"?"brl":"usd");
 })();

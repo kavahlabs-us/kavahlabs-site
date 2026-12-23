@@ -1,12 +1,16 @@
 # Kavah Labs — site
 
-Site da Kavah Labs (kavahlabs.com), em inglês (principal) e português.
+Site da Kavah Labs (kavahlabs.com), em português (principal) e inglês.
 
 ## Arquivos
 
 - `index.html` — a página inteira. Cada texto aparece duas vezes: `<span lang="en">` e `<span lang="pt">`. Para mudar um texto, mude nos dois.
 - `styles.css` — cores, fontes e layout (preto, prata e dourado).
-- `app.js` — idioma e botões de WhatsApp. Não há botão de idioma visível: a versão é escolhida pelo link. kavahlabs.com/br abre em português com preços em reais; kavahlabs.com/us abre em inglês com preços em dólar. Sem link específico, segue o idioma do navegador. O número fica na linha `WHATSAPP`.
+- `app.js` — versão do site e botões de WhatsApp. Não há seletor visível: a versão é escolhida pelo link. O número fica na linha `WHATSAPP`.
+  - kavahlabs.com ou /eua: português com preços em **dólar** (versão principal)
+  - kavahlabs.com/br: português com preços em **reais**
+  - kavahlabs.com/us: inglês com preços em **dólar**
+  - Nos textos em português, o preço aparece duas vezes: `data-m="usd"` e `data-m="brl"`. Para mudar um preço, mude nos dois e no texto em inglês.
 - `assets/` — logo, ícones e imagem de compartilhamento.
 
 ## Publicação

@@ -38,7 +38,7 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand-link" href="/" aria-label="Kavah Labs"><img src="assets/mark-96.png" alt="" width="36" height="36"><span class="brand">KAVAH <small>LABS</small></span></a>
-    <div class="bar-right"><button class="lang" id="lang" type="button"><span lang="en">PT · R$</span><span lang="pt">EN · US$</span></button></div>
+    <div class="bar-right"><button class="lang" id="lang" type="button"><span lang="en">Português</span><span lang="pt">English</span></button></div>
   </div>
 </header>
 
@@ -144,7 +144,8 @@
   const plano = q.get("plano") || "";
   const sessao = q.get("session_id") || "";
   let lang = q.get("lang") === "en" ? "en" : "pt";
-  try { const s = localStorage.getItem("kavah-lang-choice"); if (!q.get("lang") && s) lang = s; } catch (e) {}
+  /* a versão do site em que a pessoa comprou vale mais que o idioma do link de pagamento */
+  try { const s = localStorage.getItem("kv_versao"); if (s) lang = s === "us" ? "en" : "pt"; } catch (e) {}
   const setLang = l => { lang = l; root.dataset.lang = l; root.lang = l === "pt" ? "pt-BR" : "en"; };
   setLang(lang);
   document.getElementById("lang").onclick = () => setLang(lang === "pt" ? "en" : "pt");
