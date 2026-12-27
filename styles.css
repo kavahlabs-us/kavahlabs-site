@@ -120,3 +120,4 @@ label{font-weight:600;font-size:16px}input:not([type=checkbox]){width:100%;font:
 /* um dia com a equipe */
 .tl{margin-top:26px;max-width:860px}.ti{display:grid;grid-template-columns:190px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid #E2D3CB}.ti:last-child{border:0}.tp{display:none}.th{font:400 29px/1.1 var(--mao);color:var(--acc)}.tt b{display:block;font-size:18px}.tt>span{color:var(--soft)}
 @media(max-width:620px){.ti{grid-template-columns:104px 1fr;gap:14px}.th{font-size:24px}}
+.brand-link+.bar-right{margin-left:auto}
