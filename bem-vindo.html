@@ -6,19 +6,15 @@
 <title>Boas-vindas · Kavah Labs</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;600&family=Sora:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 <style>
 .welcome{padding-block:48px 80px}
 .welcome .wrap{max-width:820px}
 .hello{display:flex;gap:20px;align-items:center;margin-bottom:28px}
-.hello-bots{display:grid;grid-template-columns:repeat(4,44px);gap:4px;flex:0 0 auto}
-.hello-bots span{animation:bob 3s ease-in-out infinite;animation-delay:var(--d)}
+.hello-bots{display:flex;flex-wrap:wrap;width:196px;flex:0 0 auto}.hello-bots img{border-radius:50%;margin:0 -6px -6px 0}
 .steps-mini{list-style:none;margin:28px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
 .steps-mini li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:.88rem;color:var(--muted);counter-increment:s}
-.steps-mini li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#24242c;color:var(--ink);font-weight:700;margin-bottom:8px}
+.steps-mini li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lil);color:var(--ink);font-weight:700;margin-bottom:8px}
 .steps-mini li.done::before{content:"✓";background:var(--gold);color:var(--gold-ink)}
 .steps-mini li.now{border-color:var(--gold);color:var(--ink)}
 .brain-form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:6px}
@@ -29,7 +25,7 @@
 .brain-form textarea{width:100%;font:16px/1.5 var(--body);padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:6px;min-height:96px;resize:vertical}
 .brain-form small{color:var(--muted);font-size:.8rem;margin:-4px 0 6px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ok-box{display:none;background:linear-gradient(180deg,#F4DFA8,#D9B25E);color:var(--gold-ink);border-radius:20px;padding:24px;margin-top:16px}
+.ok-box{display:none;background:var(--dark);color:var(--gold-ink);border-radius:20px;padding:24px;margin-top:16px}
 .ok-box h3{font-family:var(--display);font-weight:500;margin-bottom:6px}
 @media (max-width:640px){.steps-mini{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}.hello{flex-direction:column;align-items:flex-start}}
 </style>
@@ -150,8 +146,7 @@
   setLang(lang);
   document.getElementById("lang").onclick = () => setLang(lang === "pt" ? "en" : "pt");
 
-  const bots = document.getElementById("bots");
-  if (window.kavahRobot) bots.innerHTML = ["coordinator","content","copy","sales","finance","organization","operations","whatsapp"].map((k, i) => `<span style="--d:${i * .25}s">${kavahRobot(k)}</span>`).join("");
+  document.getElementById("bots").innerHTML = ["nina","sofia","lia","davi","theo","iris","maya"].map(k => `<img src="assets/equipe/${k}-r.webp" alt="" width="54" height="54">`).join("");
 
   const form = document.getElementById("brain"), note = document.getElementById("note"), btn = document.getElementById("send");
   form.addEventListener("submit", async e => {
@@ -181,7 +176,5 @@
   });
 }
 </script>
-<script src="robots.js"></script>
-<script>{ const b = document.getElementById("bots"); if (window.kavahRobot && !b.innerHTML) b.innerHTML = ["coordinator","content","copy","sales","finance","organization","operations","whatsapp"].map((k, i) => `<span style="--d:${i * .25}s">${kavahRobot(k)}</span>`).join(""); }</script>
 </body>
 </html>

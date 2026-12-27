@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kavah Labs — Agentes de IA, sites e sistemas para o seu negócio</title>
-<meta name="description" content="Agentes de inteligência artificial que respondem os seus clientes no WhatsApp e no telefone, 24 horas, em português e inglês. Também sites e sistemas de gestão para pequenos negócios.">
-<meta property="og:title" content="Kavah Labs — Agentes de IA, sites e sistemas para o seu negócio">
-<meta property="og:description" content="O seu cliente atendido 24 horas, no WhatsApp e no telefone, em português e inglês.">
+<title>Kavah Labs — Agentes de IA, sistemas e sites para o seu negócio</title>
+<meta name="description" content="Agentes de inteligência artificial que atendem os seus clientes e cuidam dos bastidores, sistemas de gestão, sites e um planner para organizar a vida e o negócio.">
+<meta property="og:title" content="Kavah Labs — Agentes de IA, sistemas e sites para o seu negócio">
+<meta property="og:description" content="Uma equipe de inteligência artificial que tira peso das suas costas.">
 <meta property="og:url" content="https://www.kavahlabs.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.kavahlabs.com/assets/logo.jpg">
+<meta name="theme-color" content="#F6EEE2">
 <link rel="canonical" href="https://www.kavahlabs.com/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="preload" href="assets/fontes/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,13 +23,12 @@
     <a class="brand-link" href="#top" aria-label="Kavah Labs"><img src="assets/mark-96.png" alt="" width="34" height="34"><span class="brand">KAVAH <small>LABS</small></span></a>
     <nav>
       <a href="#servicos"><span lang="pt">Soluções</span><span lang="en">Solutions</span></a>
-      <a href="#planos"><span lang="pt">Planos</span><span lang="en">Plans</span></a>
-      <a href="#time"><span lang="pt">O time</span><span lang="en">The team</span></a>
+      <a href="#sofia">WhatsApp</a>
+      <a href="#planner">Planner</a>
+      <a href="#time"><span lang="pt">A equipe</span><span lang="en">The team</span></a>
       <a href="#perguntas"><span lang="pt">Perguntas</span><span lang="en">FAQ</span></a>
     </nav>
-    <div class="bar-right">
-      <a class="btn small" href="#planos"><span lang="pt">Ver planos</span><span lang="en">See plans</span></a>
-    </div>
+    <div class="bar-right"><a class="btn small" href="#planos"><span lang="pt">Ver planos</span><span lang="en">See plans</span></a></div>
   </div>
 </header>
 
@@ -38,91 +36,88 @@
   <!-- HERÓI -->
   <section class="hero">
     <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <p class="kick"><span lang="pt">Inteligência artificial para empresas</span><span lang="en">Artificial intelligence for business</span></p>
-          <h1><span lang="pt">Seu cliente atendido <em>24 horas</em>, no WhatsApp e no telefone</span><span lang="en">Your customers answered <em>24/7</em>, on WhatsApp and on the phone</span></h1>
-          <p class="lead"><span lang="pt">Eu sou a Brenda, fundadora da Kavah Labs, uma empresa que desenvolve agentes de inteligência artificial. Eles atendem os seus clientes em português e inglês, marcam horários e chamam você quando a conversa pede uma pessoa. Agentes, sites e sistemas de gestão criados especialmente para você e para o jeito da sua empresa.</span><span lang="en">I'm Brenda, founder of Kavah Labs, a company that develops AI agents. They answer your customers in English and Portuguese, book appointments and call you in when a conversation needs a person. Agents, websites and management systems created especially for you and the way your business works.</span></p>
-          <div class="ctas">
-            <a class="btn" href="#servicos"><span lang="pt">Conhecer as soluções</span><span lang="en">Explore our solutions</span></a>
-            <a class="btn ghost js-wpp" data-pt="Olá! Vi o site da Kavah Labs e quero saber qual solução serve para o meu negócio." data-en="Hi! I saw the Kavah Labs website and I'd like to know which solution fits my business."><span lang="pt">Falar no WhatsApp</span><span lang="en">Chat on WhatsApp</span></a>
-          </div>
-          <p class="hero-note"><span lang="pt">É o que eu uso todos os dias nas minhas próprias empresas.</span><span lang="en">It's what I use every day in my own businesses.</span></p>
-          <div class="team-row" id="heroTeam"></div>
-        </div>
-        <div class="phone" aria-label="Exemplo de conversa">
-          <div class="ph-top"><span id="phAv"></span><div><b><span lang="pt">Atendente virtual</span><span lang="en">Virtual agent</span></b><span lang="pt">exemplo, no WhatsApp da sua empresa</span><span lang="en">example, on your business WhatsApp</span></div></div>
-          <div class="ph-body" id="heroChat"></div>
-        </div>
-      </div>
-      <div class="stats">
-        <div><b>8</b><span lang="pt">agentes, cada um com uma função</span><span lang="en">agents, each with one job</span></div>
-        <div><b>24h</b><span lang="pt">de atendimento no WhatsApp</span><span lang="en">of customer service on WhatsApp</span></div>
-        <div><b>1</b><span lang="pt">coordenadora que junta tudo</span><span lang="en">coordinator who connects everything</span></div>
-        <div><b>0</b><span lang="pt">decisões tomadas sem você</span><span lang="en">decisions made without you</span></div>
-      </div>
+      <p class="kick"><span lang="pt">agentes de IA, sistemas e sites</span><span lang="en">AI agents, systems and websites</span></p>
+      <h1><span lang="pt">Uma equipe de IA que tira peso <em>das suas costas</em></span><span lang="en">An AI team that takes work <em>off your plate</em></span></h1>
+      <p class="lead"><span lang="pt">Eu sou a Brenda, fundadora da Kavah Labs. Nós criamos agentes de inteligência artificial, sistemas e sites especialmente para você e para o jeito da sua empresa.</span><span lang="en">I'm Brenda, founder of Kavah Labs. We create AI agents, systems and websites especially for you and the way your business works.</span></p>
+      <div class="ctas"><a class="btn" href="#servicos"><span lang="pt">Conhecer as soluções</span><span lang="en">Explore our solutions</span></a><a class="btn ghost js-wpp" data-pt="Olá! Vi o site da Kavah Labs e quero saber qual solução serve para o meu negócio." data-en="Hi! I saw the Kavah Labs website and I'd like to know which solution fits my business."><span lang="pt">Falar no WhatsApp</span><span lang="en">Chat on WhatsApp</span></a></div>
+      <div class="hero-time"><img src="assets/equipe/time.webp" width="1900" height="608" alt="" fetchpriority="high"></div>
     </div>
   </section>
 
   <!-- SOLUÇÕES -->
-  <section class="map-sec" id="servicos">
+  <section class="lil" id="servicos">
     <div class="wrap">
-      <p class="kick"><span lang="pt">Soluções</span><span lang="en">Solutions</span></p>
-      <h2><span lang="pt">Quatro jeitos de <em>tirar peso</em> das suas costas</span><span lang="en">Four ways to take <em>weight</em> off your shoulders</span></h2>
+      <h2><span lang="pt">O que a gente <em>faz por você</em></span><span lang="en">What we <em>do for you</em></span></h2>
       <div class="svs">
-        <a class="sv" href="#plano-whatsapp">
-          <div class="bots" data-bots="luisa"></div>
-          <h3><span lang="pt">Atendente no WhatsApp</span><span lang="en">WhatsApp Agent</span></h3>
-          <p><span lang="pt">Responde na hora, entende áudio e foto, marca horário e chama você quando precisa.</span><span lang="en">Replies right away, understands voice notes and photos, books appointments and calls you when needed.</span></p>
-          <b><span lang="pt"><span data-m="usd">US$ 147 por mês</span><span data-m="brl">R$ 297 por mês</span></span><span lang="en">$147 a month</span></b>
-          <small class="sv-setup"><span lang="pt"><span data-m="usd">+ US$ 497 de implantação, uma vez</span><span data-m="brl">+ R$ 997 de implantação, uma vez</span></span><span lang="en">+ $497 one-time setup</span></small>
-          <i><span lang="pt">Ver detalhes</span><span lang="en">See details</span> →</i>
-        </a>
-        <a class="sv" href="#plano-time">
-          <div class="bots" data-bots="tessa,olivia,fina"></div>
-          <h3><span lang="pt">Time de Agentes</span><span lang="en">Agent Team</span></h3>
-          <p><span lang="pt">Cuida dos bastidores: vendas, estoque, contas, posts e relatório de anúncios.</span><span lang="en">Runs the back office: sales, stock, bills, posts and ad reports.</span></p>
-          <b><span lang="pt"><span data-m="usd">US$ 247 por mês</span><span data-m="brl">R$ 497 por mês</span></span><span lang="en">$247 a month</span></b>
-          <small class="sv-setup"><span lang="pt"><span data-m="usd">+ US$ 997 de implantação, uma vez</span><span data-m="brl">+ R$ 1.997 de implantação, uma vez</span></span><span lang="en">+ $997 one-time setup</span></small>
-          <i><span lang="pt">Ver detalhes</span><span lang="en">See details</span> →</i>
-        </a>
-        <a class="sv" href="#extras">
-          <div class="sv-ic" aria-hidden="true"><svg viewBox="0 0 34 34" width="34" height="34"><rect x="3" y="6" width="28" height="20" rx="3" fill="#FFFDFA" stroke="#9C6F57" stroke-width="2"/><path d="M3 12h28M9 17h9M9 21h14" stroke="#9C6F57" stroke-width="2" fill="none"/></svg></div>
-          <h3><span lang="pt">Site e sistema de gestão</span><span lang="en">Website and management system</span></h3>
-          <p><span lang="pt">Site com a sua marca e sistema com agenda, clientes e financeiro, ligados ao seu plano.</span><span lang="en">A website with your brand and a system with calendar, customers and finance, plugged into your plan.</span></p>
-          <b><span lang="pt"><span data-m="usd">Site por US$ 297 + US$ 47 por mês</span><span data-m="brl">Site por R$ 597 + R$ 97 por mês</span></span><span lang="en">Website for $297 + $47 a month</span></b>
-          <i><span lang="pt">Ver detalhes</span><span lang="en">See details</span> →</i>
-        </a>
-        <a class="sv" href="#plano-voz">
-          <div class="bots" data-bots="ava"></div>
-          <h3><span lang="pt">Recepcionista de voz</span><span lang="en">Voice Receptionist</span></h3>
-          <p><span lang="pt">Atende as ligações em português e inglês e anota quem ligou e o que a pessoa quer.</span><span lang="en">Answers calls in English and Portuguese and writes down who called and what they want.</span></p>
-          <b><span lang="pt"><span data-m="usd">US$ 147 por mês</span><span data-m="brl">R$ 297 por mês</span></span><span lang="en">$147 a month</span></b>
-          <small class="sv-setup"><span lang="pt"><span data-m="usd">+ US$ 497 de implantação, uma vez</span><span data-m="brl">+ R$ 997 de implantação, uma vez</span></span><span lang="en">+ $497 one-time setup</span></small>
-          <i><span lang="pt">Ver detalhes</span><span lang="en">See details</span> →</i>
-        </a>
+        <a class="sv big" href="#sofia"><img src="assets/equipe/sofia-r.webp" alt="" width="72" height="72"><h3><span lang="pt">Atendente no WhatsApp</span><span lang="en">WhatsApp Agent</span></h3><p><span lang="pt">A Sofia responde na hora, entende áudio e foto, marca horário e chama você quando precisa.</span><span lang="en">Sofia replies right away, understands voice notes and photos, books appointments and calls you when needed.</span></p><b><span lang="pt"><span data-m="usd">US$ 147 por mês</span><span data-m="brl">R$ 297 por mês</span></span><span lang="en">$147 a month</span></b><small><span lang="pt"><span data-m="usd">+ US$ 497 de implantação, uma vez</span><span data-m="brl">+ R$ 997 de implantação, uma vez</span></span><span lang="en">+ $497 one-time setup</span></small></a>
+        <a class="sv big esc" href="#planner"><img src="assets/equipe/nina-r.webp" alt="" width="72" height="72"><h3>Planner <em><span lang="pt">em breve</span><span lang="en">coming soon</span></em></h3><p><span lang="pt">A vida e o negócio em um lugar só. Você tira tudo da cabeça e vê só o que importa hoje.</span><span lang="en">Life and business in one place. Get everything out of your head and see only what matters today.</span></p><b><span lang="pt">Assinatura de valor baixo</span><span lang="en">Low-cost subscription</span></b><small><span lang="pt">Entre na lista e saiba primeiro</span><span lang="en">Join the list and hear first</span></small></a>
+        <a class="sv" href="#plano-time"><h3><span lang="pt">Time de Agentes</span><span lang="en">Agent Team</span></h3><p><span lang="pt">Cuida dos bastidores: vendas, estoque, contas, posts e relatório de anúncios.</span><span lang="en">Runs the back office: sales, stock, bills, posts and ad reports.</span></p><b><span lang="pt"><span data-m="usd">US$ 247 por mês</span><span data-m="brl">R$ 497 por mês</span></span><span lang="en">$247 a month</span></b><small><span lang="pt"><span data-m="usd">+ US$ 997 de implantação, uma vez</span><span data-m="brl">+ R$ 1.997 de implantação, uma vez</span></span><span lang="en">+ $997 one-time setup</span></small></a>
+        <a class="sv" href="#extras"><h3><span lang="pt">Site e sistema de gestão</span><span lang="en">Website and management system</span></h3><p><span lang="pt">Com a sua marca, ligados ao seu plano: agenda, clientes e financeiro.</span><span lang="en">With your brand, plugged into your plan: calendar, customers and finance.</span></p><b><span lang="pt"><span data-m="usd">Site por US$ 297 + US$ 47 por mês</span><span data-m="brl">Site por R$ 597 + R$ 97 por mês</span></span><span lang="en">Website for $297 + $47 a month</span></b></a>
+        <a class="sv" href="#plano-voz"><h3><span lang="pt">Recepcionista de voz</span><span lang="en">Voice Receptionist</span></h3><p><span lang="pt">Atende as ligações em português e inglês e anota quem ligou e o que a pessoa quer.</span><span lang="en">Answers calls in English and Portuguese and writes down who called and what they want.</span></p><b><span lang="pt"><span data-m="usd">US$ 147 por mês</span><span data-m="brl">R$ 297 por mês</span></span><span lang="en">$147 a month</span></b><small><span lang="pt"><span data-m="usd">+ US$ 497 de implantação, uma vez</span><span data-m="brl">+ R$ 997 de implantação, uma vez</span></span><span lang="en">+ $497 one-time setup</span></small></a>
       </div>
-      <p class="sv-nota"><span lang="pt">Quer tudo junto? O <a href="#plano-completo">plano Completo</a> reúne atendente, time, site e sistema. A recepcionista de voz é contratada à parte. A implantação é paga uma vez, à parte.</span><span lang="en">Want it all? The <a href="#plano-completo">Complete plan</a> brings the agent, team, website and system together. The voice receptionist is sold separately. Setup is a separate one-time fee.</span></p>
+      <p class="sv-nota"><span lang="pt">Quer tudo junto? O <a href="#plano-completo">plano Completo</a> reúne atendente, time, site e sistema. A recepcionista de voz é contratada à parte.</span><span lang="en">Want it all? The <a href="#plano-completo">Complete plan</a> brings the agent, team, website and system together. The voice receptionist is sold separately.</span></p>
     </div>
   </section>
 
-  <!-- A IDEIA -->
-  <section>
+  <!-- SOFIA -->
+  <section id="sofia">
+    <div class="wrap duo">
+      <div>
+        <h2><span lang="pt">O cliente chama. <em>A Sofia responde.</em></span><span lang="en">A customer writes. <em>Sofia answers.</em></span></h2>
+        <p class="lead"><span lang="pt">De madrugada, no domingo ou no meio do seu atendimento. Ela fala com o jeito da sua marca, em português e inglês, e avisa você do que ficou combinado.</span><span lang="en">At night, on Sunday or while you're with someone else. She speaks in your brand's voice, in English and Portuguese, and lets you know what was agreed.</span></p>
+        <p class="lead"><span lang="pt">No mesmo número, quem responde você é a <b>Nina</b>. Ela conta como está o dia e o que precisa da sua decisão. Os seus clientes nunca veem essa conversa.</span><span lang="en">On the same number, <b>Nina</b> answers you. She tells you how the day is going and what needs your decision. Your customers never see that chat.</span></p>
+        <div class="ctas"><a class="btn" href="#plano-whatsapp"><span lang="pt">Ver a Atendente</span><span lang="en">See the WhatsApp Agent</span></a></div>
+        <p class="obs"><span lang="pt">Conversas de exemplo. A Nina faz parte do Time de Agentes e do Completo.</span><span lang="en">Sample chats. Nina is part of the Agent Team and Complete plans.</span></p>
+      </div>
+      <div class="phone" id="heroChat"></div>
+      <div class="phone" id="duoA"></div>
+    </div>
+  </section>
+
+  <!-- PLANNER -->
+  <section class="lil" id="planner">
     <div class="wrap">
-      <p class="kick"><span lang="pt">A ideia</span><span lang="en">The idea</span></p>
-      <h2><span lang="pt">Um time que trabalha enquanto você <em>vive</em></span><span lang="en">A team that works while you <em>live</em></span></h2>
-      <div class="three">
-        <div><div class="nn">01</div><h3><span lang="pt">Ninguém fica sem resposta</span><span lang="en">Nobody goes unanswered</span></h3><p><span lang="pt">O cliente que chama às 23h é atendido na hora: vê os produtos, recebe fotos, tira dúvidas e já pode fechar o pedido com link de pagamento.</span><span lang="en">The customer who messages at 11pm is served right away: sees products, gets photos, asks questions and can close the order with a payment link.</span></p></div>
-        <div><div class="nn">02</div><h3><span lang="pt">Nada se perde</span><span lang="en">Nothing slips through</span></h3><p><span lang="pt">Pedido parado, estoque acabando, cliente esperando a equipe, conta vencendo: os agentes percebem e avisam antes de virar problema.</span><span lang="en">Stuck orders, low stock, customers waiting for your team, bills coming due: the agents notice and warn you before it becomes a problem.</span></p></div>
-        <div><div class="nn">03</div><h3><span lang="pt">Você decide, eles executam</span><span lang="en">You decide, they execute</span></h3><p><span lang="pt">Os agentes trazem números, sugestões e rascunhos prontos. Preço, desconto, anúncio e dinheiro continuam com você.</span><span lang="en">The agents bring numbers, suggestions and ready drafts. Prices, discounts, ads and money stay with you.</span></p></div>
+      <div class="pl-top"><div><h2><span lang="pt">Você despeja. <em>Só o que importa fica na tela.</em></span><span lang="en">Let it all out. <em>Only what matters stays on screen.</em></span></h2></div>
+      <p class="lead"><span lang="pt">Para quem cuida do negócio e da casa ao mesmo tempo. No primeiro acesso você responde a 5 perguntas, e o Planner se monta com o que faz parte da sua vida.</span><span lang="en">For anyone running a business and a home at once. On your first visit you answer 5 questions, and the Planner sets itself up around your life.</span></p></div>
+      <div class="pln" role="img" aria-label="Exemplo da tela do Planner">
+          <div class="pln-m"><b>Planner</b><span class="pln-b">+ <span lang="pt">despejar</span><span lang="en">brain dump</span></span><span class="on"><span lang="pt">Meu dia</span><span lang="en">My day</span></span><span><span lang="pt">Agenda</span><span lang="en">Calendar</span></span><span><span lang="pt">Casa e família</span><span lang="en">Home and family</span></span><span><span lang="pt">Refeições e compras</span><span lang="en">Meals and groceries</span></span><span><span lang="pt">Quadro dos sonhos</span><span lang="en">Dream board</span></span><span><span lang="pt">Clientes</span><span lang="en">Customers</span></span><span><span lang="pt">Financeiro</span><span lang="en">Finance</span></span></div>
+          <div class="pln-c"><p class="pln-h"><span lang="pt">Bom dia,</span><span lang="en">Good morning,</span> <em>Ana!</em></p><p class="pln-s"><span lang="pt">Só 2 coisas precisam de você hoje.</span><span lang="en">Only 2 things need you today.</span></p>
+            <div class="pln-g"><div class="k g2"><h4><span lang="pt">Hoje</span><span lang="en">Today</span> <em><span lang="pt">só isso</span><span lang="en">just this</span></em></h4><ul><li class="ok"><i></i><span><span lang="pt">Enviar o orçamento da Júlia</span><span lang="en">Send Julia's quote</span></span><u class="r"><span lang="pt">loja</span><span lang="en">shop</span></u></li><li class=""><i></i><span><span lang="pt">Pagar a internet</span><span lang="en">Pay the internet bill</span></span><u class="l"><span lang="pt">casa</span><span lang="en">home</span></u></li><li class=""><i></i><span><span lang="pt">Reunião da escola, 15h</span><span lang="en">School meeting, 3pm</span></span><u class="l"><span lang="pt">família</span><span lang="en">family</span></u></li></ul></div>
+            <div class="k"><h4><span lang="pt">Como você está?</span><span lang="en">How are you?</span></h4><p class="hum"><span lang="pt">com energia</span><span lang="en">full of energy</span></p><p class="hum on"><span lang="pt">mais ou menos</span><span lang="en">so-so</span></p><p class="hum"><span lang="pt">hoje está difícil</span><span lang="en">today is hard</span></p></div>
+            <div class="k"><h4><span lang="pt">Dinheiro da semana</span><span lang="en">This week's money</span></h4><p class="lin"><span><span lang="pt">Fornecedor</span><span lang="en">Supplier</span></span><b><span lang="pt"><span data-m="usd">US$ 120</span><span data-m="brl">R$ 480</span></span><span lang="en">$120</span></b></p><p class="lin"><span>Internet</span><b><span lang="pt"><span data-m="usd">US$ 60</span><span data-m="brl">R$ 110</span></span><span lang="en">$60</span></b></p></div>
+            <div class="k"><h4><span lang="pt">Casa</span><span lang="en">Home</span></h4><p class="lin"><span><span lang="pt">Jantar</span><span lang="en">Dinner</span></span><b><span lang="pt">tapioca</span><span lang="en">tacos</span></b></p><p class="lin"><span><span lang="pt">Comprar</span><span lang="en">Buy</span></span><b><span lang="pt">leite, ovos</span><span lang="en">milk, eggs</span></b></p></div>
+            <div class="k esc"><p><span lang="pt">descansar faz parte da lista.</span><span lang="en">rest is on the list too.</span></p></div></div></div>
+        </div>
+      <div class="pl-f">
+        <div><h3><span lang="pt">Vida e negócio</span><span lang="en">Life and business</span></h3><p><span lang="pt">Agenda, tarefas, casa, refeições e compras, dinheiro, clientes e conteúdo.</span><span lang="en">Calendar, tasks, home, meals and groceries, money, customers and content.</span></p></div>
+        <div><h3><span lang="pt">Dia difícil</span><span lang="en">Hard days</span></h3><p><span lang="pt">Um toque, e a tela mostra uma coisa só. O resto pode ir para amanhã.</span><span lang="en">One tap and the screen shows just one thing. The rest can move to tomorrow.</span></p></div>
+        <div><h3><span lang="pt">Quadro dos sonhos</span><span lang="en">Dream board</span></h3><p><span lang="pt">As suas imagens e frases, para lembrar do porquê no meio da correria.</span><span lang="en">Your pictures and words, to remember why in the middle of the rush.</span></p></div>
+      </div>
+      <div class="pl-cta"><p><span lang="pt"><b>Em breve, por assinatura mensal de valor baixo</b>, com manutenção e atualizações.</span><span lang="en"><b>Coming soon as a low-cost monthly subscription</b>, with maintenance and updates.</span></p><a class="btn  js-wpp" data-pt="Olá! Quero entrar na lista do Planner da Kavah Labs." data-en="Hi! I'd like to join the Kavah Labs Planner list."><span lang="pt">Quero entrar na lista</span><span lang="en">Join the list</span></a></div>
+    </div>
+  </section>
+
+  <!-- A EQUIPE -->
+  <section id="time">
+    <div class="wrap">
+      <h2><span lang="pt">Sete agentes, <em>cada um cuida de um peso</em></span><span lang="en">Seven agents, <em>each one lifts a weight</em></span></h2>
+      <p class="lead"><span lang="pt">Eles preparam, organizam e avisam. Preço, dinheiro e publicação continuam com você.</span><span lang="en">They prepare, organize and let you know. Prices, money and publishing stay with you.</span></p>
+      <div class="ags">
+        <article class="ag"><img src="assets/equipe/nina.webp" alt="" width="322" height="760" loading="lazy"><div class="ag-t"><h3>Nina <em><span lang="pt">assistente pessoal</span><span lang="en">personal assistant</span></em></h3><p class="dor"><span lang="pt">“Passo o dia apagando incêndio.”</span><span lang="en">“I spend all day putting out fires.”</span></p><ul><li><span lang="pt">Separa o que é urgente do que pode esperar</span><span lang="en">Sorts what's urgent from what can wait</span></li><li><span lang="pt">Responde você no WhatsApp e chama o agente certo</span><span lang="en">Answers you on WhatsApp and calls the right agent</span></li><li><span lang="pt">Junta tudo em um resumo só</span><span lang="en">Brings it all into one summary</span></li></ul></div></article>
+        <article class="ag"><img src="assets/equipe/sofia.webp" alt="" width="371" height="760" loading="lazy"><div class="ag-t"><h3>Sofia <em><span lang="pt">vendas e atendimento</span><span lang="en">sales and service</span></em></h3><p class="dor"><span lang="pt">“O cliente pergunta o preço e some.”</span><span lang="en">“They ask the price and disappear.”</span></p><ul><li><span lang="pt">Responde o seu cliente na hora, 24 horas</span><span lang="en">Answers your customers right away, 24/7</span></li><li><span lang="pt">Tira dúvidas, marca horário e envia o link de pagamento</span><span lang="en">Answers questions, books and sends the payment link</span></li><li><span lang="pt">Chama você quando precisa de uma pessoa</span><span lang="en">Calls you when a person is needed</span></li></ul></div></article>
+        <article class="ag"><img src="assets/equipe/lia.webp" alt="" width="272" height="760" loading="lazy"><div class="ag-t"><h3>Lia <em><span lang="pt">conteúdo</span><span lang="en">content</span></em></h3><p class="dor"><span lang="pt">“Nunca sei o que postar.”</span><span lang="en">“I never know what to post.”</span></p><ul><li><span lang="pt">Planeja os posts da semana</span><span lang="en">Plans the week's posts</span></li><li><span lang="pt">Escreve as legendas do seu jeito</span><span lang="en">Writes captions in your voice</span></li><li><span lang="pt">Deixa pronto para você aprovar</span><span lang="en">Leaves it ready for your OK</span></li></ul></div></article>
+        <article class="ag"><img src="assets/equipe/davi.webp" alt="" width="347" height="760" loading="lazy"><div class="ag-t"><h3>Davi <em><span lang="pt">anúncios</span><span lang="en">ads</span></em></h3><p class="dor"><span lang="pt">“Gasto com anúncio e não sei se volta.”</span><span lang="en">“I spend on ads and don't know if it pays.”</span></p><ul><li><span lang="pt">Lê os números das campanhas todo dia</span><span lang="en">Reads your campaign numbers every day</span></li><li><span lang="pt">Explica em palavras simples</span><span lang="en">Explains them in plain words</span></li><li><span lang="pt">Sugere, mas não mexe no orçamento</span><span lang="en">Suggests, but never touches the budget</span></li></ul></div></article>
+        <article class="ag"><img src="assets/equipe/theo.webp" alt="" width="284" height="760" loading="lazy"><div class="ag-t"><h3>Theo <em><span lang="pt">dinheiro</span><span lang="en">money</span></em></h3><p class="dor"><span lang="pt">“Vendo bem e não sei para onde vai.”</span><span lang="en">“Sales are good, but where does it go?”</span></p><ul><li><span lang="pt">Organiza o que entra e o que sai</span><span lang="en">Organizes what comes in and goes out</span></li><li><span lang="pt">Avisa antes de a conta vencer</span><span lang="en">Warns you before a bill is due</span></li><li><span lang="pt">Prepara os números do mês</span><span lang="en">Prepares the month's numbers</span></li></ul></div></article>
+        <article class="ag"><img src="assets/equipe/iris.webp" alt="" width="409" height="760" loading="lazy"><div class="ag-t"><h3>Íris <em><span lang="pt">organização</span><span lang="en">organization</span></em></h3><p class="dor"><span lang="pt">“Está tudo na minha cabeça.”</span><span lang="en">“It's all in my head.”</span></p><ul><li><span lang="pt">Cuida de tarefas, prazos e pedidos parados</span><span lang="en">Handles tasks, deadlines and stuck orders</span></li><li><span lang="pt">Atualiza o estoque por mensagem</span><span lang="en">Updates stock by message</span></li><li><span lang="pt">Monta a pauta da reunião</span><span lang="en">Builds the meeting agenda</span></li></ul></div></article>
+        <article class="ag"><img src="assets/equipe/maya.webp" alt="" width="363" height="760" loading="lazy"><div class="ag-t"><h3>Maya <em><span lang="pt">estratégia</span><span lang="en">strategy</span></em></h3><p class="dor"><span lang="pt">“Não sei se estou no caminho certo.”</span><span lang="en">“Am I even on the right track?”</span></p><ul><li><span lang="pt">Acompanha o que está em alta no seu mercado</span><span lang="en">Follows what's trending in your market</span></li><li><span lang="pt">Olha os resultados da equipe</span><span lang="en">Looks at the team's results</span></li><li><span lang="pt">Sugere no que focar primeiro</span><span lang="en">Suggests what to focus on first</span></li></ul></div></article>
+        <div class="ag fim"><p><span lang="pt">e quem decide é você.</span><span lang="en">and you make the call.</span></p><a class="btn small" href="#planos"><span lang="pt">Ver planos</span><span lang="en">See plans</span></a></div>
       </div>
     </div>
   </section>
 
   <!-- PLANOS -->
-  <section class="plans-sec" id="planos">
+  <section class="lil" id="planos">
     <div class="wrap">
-      <p class="kick"><span lang="pt">Planos</span><span lang="en">Plans</span></p>
       <h2><span lang="pt">Comece pelo que mais <em>pesa</em> hoje</span><span lang="en">Start with what <em>weighs</em> most today</span></h2>
       <p class="lead"><span lang="pt">Implantação paga uma vez, mensalidade com tudo incluso.</span><span lang="en">A one-time setup and a monthly plan with everything included.</span></p>
       <div class="plans">
@@ -130,7 +125,7 @@
           <p class="tag"><span lang="pt">Para os seus clientes</span><span lang="en">For your customers</span></p>
           <h3><span lang="pt">Atendente no WhatsApp</span><span lang="en">WhatsApp Agent</span></h3>
           <p class="pain"><span lang="pt">“Cliente chamou às 23h, ninguém respondeu e ele comprou no concorrente.”</span><span lang="en">“A customer messaged at 11pm, nobody replied, and they bought elsewhere.”</span></p>
-          <div class="bots" data-bots="luisa"></div>
+          <div class="bots" data-bots="sofia"></div>
           <p class="price"><b><span lang="pt"><span data-m="usd">US$ 147</span><span data-m="brl">R$ 297</span></span><span lang="en">$147</span><small><span lang="pt">/mês</span><span lang="en">/mo</span></small></b></p>
           <p class="setup"><span lang="pt"><span data-m="usd">+ US$ 497 de implantação, uma vez</span><span data-m="brl">+ R$ 997 de implantação, uma vez</span></span><span lang="en">+ $497 one-time setup</span></p>
           <ul>
@@ -150,7 +145,7 @@
           <p class="tag"><span lang="pt">Para você, dono</span><span lang="en">For you, the owner</span></p>
           <h3><span lang="pt">Time de Agentes</span><span lang="en">Agent Team</span></h3>
           <p class="pain"><span lang="pt">“Eu faço tudo, apago incêndio o dia inteiro e ainda não sei se o mês fechou no azul.”</span><span lang="en">“I do everything, put out fires all day, and still don't know if the month closed in the black.”</span></p>
-          <div class="bots" data-bots="tessa,olivia,cora,clara,vivi,fina,orla"></div>
+          <div class="bots" data-bots="nina,maya,iris,lia,davi,theo"></div>
           <p class="price"><b><span lang="pt"><span data-m="usd">US$ 247</span><span data-m="brl">R$ 497</span></span><span lang="en">$247</span><small><span lang="pt">/mês</span><span lang="en">/mo</span></small></b></p>
           <p class="setup"><span lang="pt"><span data-m="usd">+ US$ 997 de implantação, uma vez</span><span data-m="brl">+ R$ 1.997 de implantação, uma vez</span></span><span lang="en">+ $997 one-time setup</span></p>
           <ul>
@@ -169,7 +164,7 @@
           <p class="tag"><span lang="pt">A empresa inteira funcionando</span><span lang="en">Your whole business running</span></p>
           <h3><span lang="pt">Completo</span><span lang="en">Complete</span></h3>
           <p class="pain"><span lang="pt">Clientes atendidos no WhatsApp, operação no controle, site e sistema com a sua marca. Você volta a ser dona do negócio, não refém dele.</span><span lang="en">Customers served on WhatsApp, operations under control, website and system with your brand. You own the business again instead of it owning you.</span></p>
-          <div class="bots" data-bots="tessa,luisa,olivia,cora,clara,vivi,fina,orla"></div>
+          <div class="bots" data-bots="nina,sofia,maya,iris,lia,davi,theo"></div>
           <p class="was"><span lang="pt"><span data-m="usd">Separado: <s>US$ 538/mês + US$ 2.588</s></span><span data-m="brl">Separado: <s>R$ 1.088/mês + R$ 5.091</s></span></span><span lang="en">Separately: <s>$538/mo + $2,588</s></span></p>
           <p class="price"><b><span lang="pt"><span data-m="usd">US$ 447</span><span data-m="brl">R$ 897</span></span><span lang="en">$447</span><small><span lang="pt">/mês</span><span lang="en">/mo</span></small></b></p>
           <p class="setup"><span lang="pt"><span data-m="usd">+ US$ 1.697 de implantação, uma vez</span><span data-m="brl">+ R$ 3.297 de implantação, uma vez</span></span><span lang="en">+ $1,697 one-time setup</span></p>
@@ -190,7 +185,7 @@
           <p class="tag"><span lang="pt">Para o seu telefone</span><span lang="en">For your phone line</span></p>
           <h3><span lang="pt">Recepcionista de voz</span><span lang="en">Voice Receptionist</span></h3>
           <p class="pain"><span lang="pt">“O telefone tocou no meio do atendimento, ninguém atendeu e o cliente ligou para o próximo da lista.”</span><span lang="en">“The phone rang in the middle of an appointment, nobody picked up, and the customer called the next business on the list.”</span></p>
-          <div class="bots" data-bots="ava"></div>
+          <div class="bots" data-bots="sofia"></div>
           <p class="price"><b><span lang="pt"><span data-m="usd">US$ 147</span><span data-m="brl">R$ 297</span></span><span lang="en">$147</span><small><span lang="pt">/mês</span><span lang="en">/mo</span></small></b></p>
           <p class="setup"><span lang="pt"><span data-m="usd">+ US$ 497 de implantação, uma vez</span><span data-m="brl">+ R$ 997 de implantação, uma vez</span></span><span lang="en">+ $497 one-time setup</span></p>
           <ul>
@@ -243,7 +238,6 @@
   <!-- IMPLANTAÇÃO -->
   <section>
     <div class="wrap">
-      <p class="kick"><span lang="pt">Depois que você assina</span><span lang="en">After you sign up</span></p>
       <h2><span lang="pt">Como é a implantação</span><span lang="en">How the setup works</span></h2>
       <div class="how">
         <div><div class="nn">1</div><b><span lang="pt">Pagamento</span><span lang="en">Payment</span></b><p><span lang="pt">Implantação e primeira mensalidade, no cartão.</span><span lang="en">Setup and first month, by card.</span></p></div>
@@ -255,86 +249,17 @@
     </div>
   </section>
 
-  <!-- MAPA -->
-  <section class="map-sec" id="mapa">
-    <div class="wrap">
-      <div class="map-note">
-        <div><p class="kick"><span lang="pt">Como eles se ligam</span><span lang="en">How they connect</span></p><h2><span lang="pt">O mapa do time</span><span lang="en">The team map</span></h2></div>
-        <p class="lead"><span lang="pt">A coordenadora fica no centro: conversa com você pelo WhatsApp e junta o que cada agente sabe. A atendente é a única que fala com os seus clientes.</span><span lang="en">The coordinator sits in the middle: she talks to you on WhatsApp and gathers what every agent knows. The customer agent is the only one who talks to your customers.</span></p>
-      </div>
-      <div class="map-box" id="mapa-svg" role="img" aria-label="Mapa do time de agentes"></div>
-    </div>
-  </section>
-
-  <!-- UM NÚMERO -->
-  <section>
-    <div class="wrap">
-      <p class="kick"><span lang="pt">Um número, duas assistentes</span><span lang="en">One number, two assistants</span></p>
-      <h2><span lang="pt">O mesmo WhatsApp da empresa, <em>quem responde depende de quem chama</em></span><span lang="en">Your business WhatsApp, <em>who answers depends on who's calling</em></span></h2>
-      <div class="duo">
-        <div>
-          <p class="tag"><span lang="pt">Quando escreve</span><span lang="en">When the message comes from</span></p>
-          <h3><span lang="pt">Você ou a sua equipe</span><span lang="en">You or your team</span></h3>
-          <p class="lead" style="font-size:17px"><span lang="pt">Responde a <b>Tessa</b>, a coordenadora. Ela reconhece o seu número. Salve o contato da empresa como Tessa e peça o que precisar.</span><span lang="en"><b>Tessa</b>, the coordinator, answers. She recognizes your number. Save the business contact as Tessa and ask for anything.</span></p>
-          <p class="tag" style="margin-top:28px"><span lang="pt">Quando escreve</span><span lang="en">When the message comes from</span></p>
-          <h3><span lang="pt">Um cliente</span><span lang="en">A customer</span></h3>
-          <p class="lead" style="font-size:17px"><span lang="pt">Responde a <b>Luísa</b>, a atendente. O cliente nunca vê a coordenadora nem os bastidores.</span><span lang="en"><b>Luísa</b>, the customer agent, answers. Customers never see the coordinator or the backstage.</span></p>
-        </div>
-        <div class="phone" id="duoA"></div>
-        <div class="phone" id="duoB"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- O TIME -->
-  <section class="map-sec" id="time">
-    <div class="wrap">
-      <p class="kick"><span lang="pt">Quem é quem</span><span lang="en">Who's who</span></p>
-      <h2><span lang="pt">Cada agente, o que ele precisa <em>e o que ele entrega</em></span><span lang="en">Each agent, what it needs <em>and what it delivers</em></span></h2>
-      <p class="lead"><span lang="pt">Toque em um agente para ver como ele trabalha.</span><span lang="en">Tap an agent to see how it works.</span></p>
-      <div class="roster" id="roster" role="tablist"></div>
-      <div class="detail" id="detail" role="tabpanel" aria-live="polite"></div>
-    </div>
-  </section>
-
   <!-- DIA A DIA -->
   <section>
     <div class="wrap">
-      <p class="kick"><span lang="pt">Na prática</span><span lang="en">In practice</span></p>
-      <h2><span lang="pt">Um dia com o time</span><span lang="en">A day with the team</span></h2>
+      <h2><span lang="pt">Um dia <em>com a equipe</em></span><span lang="en">A day <em>with the team</em></span></h2>
       <div class="tl">
-        <div class="ti"><div class="th">8h</div><div class="tp"></div><div class="tt"><b><span lang="pt">Relatório das campanhas</span><span lang="en">Ad campaign report</span></b><span lang="pt">A analista de anúncios lê os números e a coordenadora manda o resumo no seu WhatsApp.</span><span lang="en">The ads analyst reads the numbers and the coordinator sends the summary to your WhatsApp.</span></div></div>
-        <div class="ti"><div class="th"><span lang="pt">Toda hora</span><span lang="en">Every hour</span></div><div class="tp"></div><div class="tt"><b><span lang="pt">Conferência da operação</span><span lang="en">Operations check</span></b><span lang="pt">Pedidos, estoque e trocas conferidos. O que precisa de você vira alerta.</span><span lang="en">Orders, stock and returns checked. Anything that needs you becomes an alert.</span></div></div>
-        <div class="ti"><div class="th"><span lang="pt">O dia todo</span><span lang="en">All day</span></div><div class="tp"></div><div class="tt"><b><span lang="pt">Atendimento</span><span lang="en">Customer service</span></b><span lang="pt">A atendente responde os clientes e só chama a sua equipe quando precisa de uma pessoa.</span><span lang="en">The customer agent answers and only calls your team when a human is needed.</span></div></div>
+        <div class="ti"><div class="th">8h</div><div class="tp"></div><div class="tt"><b><span lang="pt">Relatório das campanhas</span><span lang="en">Ad campaign report</span></b><span lang="pt">O Davi lê os números, e a Nina manda o resumo no seu WhatsApp.</span><span lang="en">Davi reads the numbers, and Nina sends the summary to your WhatsApp.</span></div></div>
+        <div class="ti"><div class="th"><span lang="pt">Toda hora</span><span lang="en">Every hour</span></div><div class="tp"></div><div class="tt"><b><span lang="pt">Conferência da operação</span><span lang="en">Operations check</span></b><span lang="pt">A Íris confere pedidos, estoque e trocas. O que precisa de você vira alerta.</span><span lang="en">Íris checks orders, stock and returns. Anything that needs you becomes an alert.</span></div></div>
+        <div class="ti"><div class="th"><span lang="pt">O dia todo</span><span lang="en">All day</span></div><div class="tp"></div><div class="tt"><b><span lang="pt">Atendimento</span><span lang="en">Customer service</span></b><span lang="pt">A Sofia responde os clientes e só chama você quando precisa de uma pessoa.</span><span lang="en">Sofia answers customers and only calls you when a person is needed.</span></div></div>
         <div class="ti"><div class="th"><span lang="pt">Chegou produto</span><span lang="en">New stock</span></div><div class="tp"></div><div class="tt"><b><span lang="pt">Estoque por mensagem</span><span lang="en">Stock by message</span></b><span lang="pt">“Chegaram 10 tops pretos M” e o site é atualizado.</span><span lang="en">“10 black tops size M arrived” and the store is updated.</span></div></div>
-        <div class="ti"><div class="th"><span lang="pt">Na semana</span><span lang="en">Each week</span></div><div class="tp"></div><div class="tt"><b><span lang="pt">Conteúdo</span><span lang="en">Content</span></b><span lang="pt">Os posts são planejados e escritos, e você aprova antes de publicar.</span><span lang="en">Posts are planned and written, and you approve before anything goes live.</span></div></div>
-        <div class="ti"><div class="th"><span lang="pt">Segunda</span><span lang="en">Monday</span></div><div class="tp"></div><div class="tt"><b><span lang="pt">Financeiro e reunião</span><span lang="en">Finance and meeting</span></b><span lang="pt">Os números do mês e a pauta da reunião chegam prontos.</span><span lang="en">The month's numbers and the meeting agenda arrive ready.</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMO USA -->
-  <section class="map-sec">
-    <div class="wrap use">
-      <div>
-        <p class="kick"><span lang="pt">Como você usa</span><span lang="en">How you use it</span></p>
-        <h2><span lang="pt">Tudo pelo WhatsApp, <em>só mandando mensagem</em></span><span lang="en">All through WhatsApp, <em>just by texting</em></span></h2>
-        <div class="steps">
-          <div><div class="nn">1</div><div><h3><span lang="pt">Salve o número da empresa como Tessa</span><span lang="en">Save your business number as Tessa</span></h3><p><span lang="pt">É o mesmo WhatsApp que os clientes usam. Do seu número, quem responde é a coordenadora.</span><span lang="en">It's the same WhatsApp your customers use. From your number, the coordinator answers.</span></p></div></div>
-          <div><div class="nn">2</div><div><h3><span lang="pt">Peça como pediria a uma pessoa</span><span lang="en">Ask like you'd ask a person</span></h3><p><span lang="pt">Vendas, pedidos, estoque, tarefas, relatórios. Ela resolve ou passa para o agente certo.</span><span lang="en">Sales, orders, stock, tasks, reports. She handles it or passes it to the right agent.</span></p></div></div>
-          <div><div class="nn">3</div><div><h3><span lang="pt">Na plataforma, um chat para cada agente</span><span lang="en">In the platform, one chat per agent</span></h3><p><span lang="pt">Com login e senha, você conversa com cada agente na tela do assunto dele. Errou? Corrija ali: ele guarda o ajuste.</span><span lang="en">With your login, you chat with each agent on its own screen. A mistake? Correct it there: it keeps the adjustment.</span></p></div></div>
-          <div><div class="nn">4</div><div><h3><span lang="pt">Você aprova antes de sair</span><span lang="en">You approve before anything goes out</span></h3><p><span lang="pt">Posts, textos do site, sugestões de anúncio: nada é publicado, pago ou alterado sem você.</span><span lang="en">Posts, store copy, ad suggestions: nothing is published, paid or changed without you.</span></p></div></div>
-        </div>
-      </div>
-      <div class="cmds">
-        <h4><span lang="pt">Exemplos do que mandar</span><span lang="en">Things you can send</span></h4>
-        <div class="cmd"><span><span lang="pt">“Como foram as vendas ontem?”</span><span lang="en">“How were sales yesterday?”</span></span><span><span lang="pt">resumo do dia</span><span lang="en">daily summary</span></span></div>
-        <div class="cmd"><span><span lang="pt">“Chegaram 10 tops pretos M”</span><span lang="en">“10 black tops size M arrived”</span></span><span><span lang="pt">estoque atualizado</span><span lang="en">stock updated</span></span></div>
-        <div class="cmd"><span><span lang="pt">“Como está o pedido 152?”</span><span lang="en">“Where is order 152?”</span></span><span><span lang="pt">situação e rastreio</span><span lang="en">status and tracking</span></span></div>
-        <div class="cmd"><span><span lang="pt">“Tem cliente esperando a gente?”</span><span lang="en">“Is any customer waiting for us?”</span></span><span><span lang="pt">conversas marcadas</span><span lang="en">flagged chats</span></span></div>
-        <div class="cmd"><span><span lang="pt">“Monta os posts da semana que vem”</span><span lang="en">“Plan next week's posts”</span></span><span><span lang="pt">calendário pronto</span><span lang="en">calendar ready</span></span></div>
-        <div class="cmd"><span><span lang="pt">“Anota: ligar pro fornecedor sexta”</span><span lang="en">“Note: call the supplier Friday”</span></span><span><span lang="pt">tarefa salva</span><span lang="en">task saved</span></span></div>
-        <div class="cmd"><span><span lang="pt">“O que falta fazer essa semana?”</span><span lang="en">“What's left this week?”</span></span><span><span lang="pt">lista de tarefas</span><span lang="en">task list</span></span></div>
+        <div class="ti"><div class="th"><span lang="pt">Na semana</span><span lang="en">Each week</span></div><div class="tp"></div><div class="tt"><b><span lang="pt">Conteúdo</span><span lang="en">Content</span></b><span lang="pt">A Lia planeja e escreve os posts, e você aprova antes de publicar.</span><span lang="en">Lia plans and writes the posts, and you approve before anything goes live.</span></div></div>
+        <div class="ti"><div class="th"><span lang="pt">Segunda</span><span lang="en">Monday</span></div><div class="tp"></div><div class="tt"><b><span lang="pt">Financeiro e reunião</span><span lang="en">Finance and meeting</span></b><span lang="pt">O Theo prepara os números do mês, e a Íris, a pauta da reunião.</span><span lang="en">Theo prepares the month's numbers, and Íris the meeting agenda.</span></div></div>
       </div>
     </div>
   </section>
@@ -343,7 +268,6 @@
   <section>
     <div class="wrap rules">
       <div>
-        <p class="kick"><span lang="pt">Combinado</span><span lang="en">The deal</span></p>
         <h2><span lang="pt">O que os agentes <em>nunca</em> fazem</span><span lang="en">What the agents <em>never</em> do</span></h2>
         <p class="lead"><span lang="pt">Eles têm acesso para ler e preparar, não para decidir. Toda decisão que mexe com dinheiro, preço ou cliente passa por você.</span><span lang="en">They have access to read and prepare, not to decide. Every decision about money, prices or customers goes through you.</span></p>
       </div>
@@ -359,18 +283,19 @@
   </section>
 
   <!-- PERGUNTAS -->
-  <section class="map-sec" id="perguntas">
+  <section class="lil" id="perguntas">
     <div class="wrap">
-      <p class="kick"><span lang="pt">Perguntas</span><span lang="en">Questions</span></p>
       <h2><span lang="pt">Antes de você perguntar</span><span lang="en">Before you ask</span></h2>
       <div class="faq">
         <details lang="pt" data-m="usd"><summary>Vocês atendem empresas nos Estados Unidos?</summary><p>Sim. Os preços são em dólar, o pagamento é no cartão e o nosso atendimento é em português ou inglês. O agente e a recepcionista atendem os seus clientes em português e em inglês.</p></details>
         <details><summary><span lang="pt">Vou ter que pagar outras plataformas?</span><span lang="en">Will I have to pay other platforms?</span></summary><p><span lang="pt">Não. Servidor, inteligência artificial, WhatsApp oficial e a linha da recepcionista estão na mensalidade. Nos planos com atendimento, até 2.000 mensagens por mês estão inclusas. Se a sua empresa passar disso, conversamos sobre o plano certo antes de cobrar qualquer coisa.</span><span lang="en">No. Hosting, AI, the official WhatsApp and the receptionist's phone line are in the monthly plan. On plans with customer service, up to 2,000 messages a month are included. If you go beyond that, we talk about the right plan before charging anything.</span></p></details>
         <details><summary><span lang="pt">Como funcionam os minutos da recepcionista?</span><span lang="en">How do the receptionist's minutes work?</span></summary><p><span lang="pt">A Recepcionista inclui 200 minutos de ligação por mês e é contratada à parte dos outros planos. A ligação, a voz e a inteligência artificial já estão na mensalidade: você não coloca crédito em plataforma nenhuma. Se a sua empresa passar dos minutos, nós avisamos e combinamos o plano certo antes de cobrar qualquer coisa.</span><span lang="en">The Receptionist includes 200 call minutes a month and is sold separately from the other plans. The phone line, the voice and the AI are all in the monthly plan: you never load credits anywhere. If your business goes over, we let you know and agree on the right plan before charging anything.</span></p></details>
         <details><summary><span lang="pt">A recepcionista atende no número que eu já tenho?</span><span lang="en">Does the receptionist answer on my current number?</span></summary><p><span lang="pt">Sim. Você continua com o seu número e ativa o desvio de chamadas para a linha da recepcionista, quando não atender ou o tempo todo, como preferir. Na implantação, configuramos tudo junto com você.</span><span lang="en">Yes. You keep your number and forward calls to the receptionist's line, when you don't pick up or all the time, as you prefer. We set it up with you during onboarding.</span></p></details>
+        <details><summary><span lang="pt">Qual é a diferença entre o Planner e o sistema de gestão?</span><span lang="en">What's the difference between the Planner and the management system?</span></summary><p><span lang="pt">O Planner é seu: junta a vida e o negócio em um lugar só, já vem pronto e se monta com as suas respostas. O sistema de gestão é da empresa: leva a sua marca e é adaptado ao jeito que ela trabalha, com estoque, clientes e financeiro.</span><span lang="en">The Planner is yours: it brings life and business into one place, comes ready and sets itself up from your answers. The management system belongs to your company: it carries your brand and is adapted to how you work, with inventory, customers and finance.</span></p></details>
+        <details><summary><span lang="pt">Quando o Planner fica pronto?</span><span lang="en">When will the Planner be ready?</span></summary><p><span lang="pt">Estamos testando as telas e ainda não abrimos a venda. Quem entra na lista pelo WhatsApp fica sabendo primeiro. Será uma assinatura mensal de valor baixo, com manutenção e atualizações.</span><span lang="en">We're testing the screens and sales aren't open yet. Join the list on WhatsApp to hear first. It will be a low-cost monthly subscription, with maintenance and updates.</span></p></details>
         <details><summary><span lang="pt">Preciso ter domínio ou site?</span><span lang="en">Do I need a domain or website?</span></summary><p><span lang="pt">Não. A sua plataforma já vem com endereço e login. Se quiser usar um domínio seu, dá para ligar depois.</span><span lang="en">No. Your platform comes with its own address and login. If you want your own domain, we can connect it later.</span></p></details>
         <details><summary><span lang="pt">Funciona no WhatsApp que eu já uso?</span><span lang="en">Does it work on the WhatsApp I already use?</span></summary><p><span lang="pt">Usamos a API oficial do WhatsApp. Na implantação, vemos juntos se o seu número atual pode ser conectado ou se é melhor um número novo.</span><span lang="en">We use the official WhatsApp API. During setup we check together whether your current number can be connected or if a new number is better.</span></p></details>
-        <details><summary><span lang="pt">Funciona para o meu tipo de negócio?</span><span lang="en">Does it work for my kind of business?</span></summary><p><span lang="pt">O time nasceu numa loja, mas a estrutura se adapta: lojas, serviços, clínicas, academias, profissionais autônomos. Na implantação, ajustamos os agentes e o que cada um faz para a sua realidade.</span><span lang="en">The team was born in a store, but the structure adapts: stores, services, clinics, gyms, freelancers. During setup we adjust the agents and their jobs to your reality.</span></p></details>
+        <details><summary><span lang="pt">Funciona para o meu tipo de negócio?</span><span lang="en">Does it work for my kind of business?</span></summary><p><span lang="pt">A equipe se adapta: lojas, serviços, clínicas, academias, profissionais autônomos. Na implantação, ajustamos os agentes e o que cada um faz para a sua realidade.</span><span lang="en">The team adapts: stores, services, clinics, gyms, freelancers. During setup we adjust the agents and their jobs to your reality.</span></p></details>
         <details><summary><span lang="pt">Os agentes podem errar?</span><span lang="en">Can the agents make mistakes?</span></summary><p><span lang="pt">Podem, como qualquer pessoa nova no time. Por isso tudo que é importante passa pela sua aprovação, e cada correção que você faz no chat do agente fica guardada para as próximas vezes.</span><span lang="en">They can, like anyone new on a team. That's why anything important goes through your approval, and every correction you make in the agent's chat is kept for next time.</span></p></details>
         <details><summary><span lang="pt">Posso cancelar?</span><span lang="en">Can I cancel?</span></summary><p><span lang="pt">Pode. A mensalidade é mês a mês, sem fidelidade. A implantação não é reembolsável, porque é o trabalho de montar o seu time.</span><span lang="en">Yes. The plan is month to month, no contract. The setup is non-refundable, since it's the work of building your team.</span></p></details>
       </div>
@@ -380,17 +305,13 @@
   <!-- FINAL -->
   <section class="final">
     <div class="wrap">
-      <div class="team-row" id="finalTeam"></div>
-      <h2><span lang="pt">Você decide. <em>O time executa.</em></span><span lang="en">You decide. <em>The team executes.</em></span></h2>
-      <p class="lead"><span lang="pt">Ficou com alguma dúvida? Fale com a nossa equipe no WhatsApp e veja como ficaria na sua empresa.</span><span lang="en">Any questions? Message our team on WhatsApp and see how it would work in your business.</span></p>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-        <a class="btn" href="#planos"><span lang="pt">Ver planos</span><span lang="en">See plans</span></a>
-        <a class="btn ghost js-wpp" data-pt="Olá! Quero entender como o time de agentes ficaria na minha empresa." data-en="Hi! I'd like to understand how the agent team would work in my business."><span lang="pt">Falar no WhatsApp</span><span lang="en">Chat on WhatsApp</span></a>
-      </div>
+      <h2><span lang="pt">Você decide. <em>A equipe faz.</em></span><span lang="en">You decide. <em>The team gets it done.</em></span></h2>
+      <p class="lead"><span lang="pt">Ficou com alguma dúvida? Fale com a gente no WhatsApp e veja como ficaria na sua empresa.</span><span lang="en">Any questions? Message us on WhatsApp and see how it would work in your business.</span></p>
+      <div class="ctas"><a class="btn" href="#planos"><span lang="pt">Ver planos</span><span lang="en">See plans</span></a><a class="btn ghost js-wpp" data-pt="Olá! Quero entender como a equipe de agentes ficaria na minha empresa." data-en="Hi! I'd like to understand how the agent team would work in my business."><span lang="pt">Falar no WhatsApp</span><span lang="en">Chat on WhatsApp</span></a></div>
     </div>
   </section>
 </main>
-<footer><div class="wrap">Kavah Labs · <a href="mailto:brenda@kavahlabs.com">brenda@kavahlabs.com</a></div></footer>
+<footer><div class="wrap">Kavah Labs · <a href="mailto:brenda@kavahlabs.com">brenda@kavahlabs.com</a> · <a href="/privacidade"><span lang="pt">Privacidade</span><span lang="en">Privacy</span></a></div></footer>
 <script src="app.js"></script>
 </body>
 </html>
