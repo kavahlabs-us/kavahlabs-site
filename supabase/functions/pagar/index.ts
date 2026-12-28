@@ -22,13 +22,14 @@ const PLANOS: Record<string, Record<Moeda, Item>> = {
     brl: { mes: "price_1UjJ1iE5g65BHp3XmslDuZbz", implantacao: "price_1UjJ1jE5g65BHp3X7orCKYXj", link: "6oUcN50bL8cn0tecsM3gk0n" },
     usd: { mes: "price_1UjJ1iE5g65BHp3XiEu4vdLX", implantacao: "price_1UjJ1jE5g65BHp3Xy7jRMUCL", link: "6oUbJ1e2BdwH7VG3Wg3gk0m" },
   },
+  // atendente no WhatsApp + sistema de gestão (pacote)
   gestao: {
-    brl: { mes: "price_1Uiir8E5g65BHp3XHlYgRvt3", implantacao: "price_1UiirBE5g65BHp3XENbxJQnn", link: "aFaeVdbUt78jfo864o3gk0e" },
-    usd: { mes: "price_1Uiir8E5g65BHp3XKHnyvidR", implantacao: "price_1UiirBE5g65BHp3XYPVr0cS1", link: "5kQ14n9Ml1NZek4dwQ3gk0f" },
+    brl: { mes: "price_1UrmP6E5g65BHp3Xl3d6Jlv6", implantacao: "price_1UrmP6E5g65BHp3XMdx5NlKk", link: "8x29AT0bLbozcbW64o3gk0t" },
+    usd: { mes: "price_1UrmN0E5g65BHp3XMNVUIYr7", implantacao: "price_1UrmN0E5g65BHp3XLcFXGIrJ", link: "4gM6oH7Ed3W75Ny0K43gk0s" },
   },
   site: {
-    brl: { mes: "price_1UimLWE5g65BHp3Xa0r26vmu", implantacao: "price_1UimLWE5g65BHp3XoiF4uVnn", link: "5kQ5kDgaJ78j5Ny78s3gk0i" },
-    usd: { mes: "price_1UimLVE5g65BHp3X2bh1faQe", implantacao: "price_1UimLVE5g65BHp3X7el7PQen", link: "5kQcN51fPboz0te1O83gk0j" },
+    brl: { mes: "price_1UrmMzE5g65BHp3XBL04YDgj", implantacao: "price_1UimLWE5g65BHp3XoiF4uVnn", link: "5kQfZh9MlfEP2BmgJ23gk0r" },
+    usd: { mes: "price_1UrmMzE5g65BHp3XqMmdWa5U", implantacao: "price_1UimLVE5g65BHp3X7el7PQen", link: "6oUaEXcYxcsDek42Sc3gk0q" },
   },
 };
 const SITE = "https://www.kavahlabs.com";

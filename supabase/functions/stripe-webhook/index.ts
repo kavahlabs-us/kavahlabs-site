@@ -18,6 +18,9 @@ const LINKS: Record<string, [string, string]> = {
   plink_1UimS7E5g65BHp3XKDmc50gr: ["premium", "brl"], plink_1UimS8E5g65BHp3XRl8nhoUH: ["premium", "usd"],
   // Site profissional
   plink_1UimLfE5g65BHp3XZENQ7sgu: ["site", "brl"], plink_1UimLfE5g65BHp3XxEI5om1z: ["site", "usd"],
+  // Preços de 28/12/2026: site e pacote atendente + gestão
+  plink_1UrmMzE5g65BHp3XdMpKoSmu: ["site", "brl"], plink_1UrmMzE5g65BHp3XlOORDLBF: ["site", "usd"],
+  plink_1UrmP6E5g65BHp3Xdr0tPu3q: ["gestao", "brl"], plink_1UrmN0E5g65BHp3XqVONHYID: ["gestao", "usd"],
   // Recepcionista de voz (Ava)
   plink_1UjJ20E5g65BHp3XzfszidjQ: ["voz", "brl"], plink_1UjJ1zE5g65BHp3XMLPE8PgJ: ["voz", "usd"],
   // Completo com recepcionista de voz (dez/2026)
@@ -35,6 +38,8 @@ const PRECOS: Record<string, string> = {
   price_1Uiir8E5g65BHp3XHlYgRvt3: "gestao", price_1Uiir8E5g65BHp3XKHnyvidR: "gestao",
   price_1UikBHE5g65BHp3XK2UKS0sZ: "premium", price_1UikBIE5g65BHp3XpThCR0ZA: "premium",
   price_1UimLWE5g65BHp3Xa0r26vmu: "site", price_1UimLVE5g65BHp3X2bh1faQe: "site",
+  price_1UrmMzE5g65BHp3XBL04YDgj: "site", price_1UrmMzE5g65BHp3XqMmdWa5U: "site",
+  price_1UrmP6E5g65BHp3Xl3d6Jlv6: "gestao", price_1UrmN0E5g65BHp3XMNVUIYr7: "gestao",
   price_1UimRwE5g65BHp3XTFMw3K97: "premium", price_1UimRxE5g65BHp3XF8kWQaeH: "premium",
   price_1UjJ1iE5g65BHp3XmslDuZbz: "voz", price_1UjJ1iE5g65BHp3XiEu4vdLX: "voz",
   price_1UjJ1kE5g65BHp3X7hbfKYIf: "premium", price_1UjJ1kE5g65BHp3XpQvnGO1A: "premium",
