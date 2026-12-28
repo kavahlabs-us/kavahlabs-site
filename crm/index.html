@@ -195,9 +195,12 @@ function desenhar(){
       (cs.length?cs.map(cartao).join(""):'<div class="empty">Ninguém aqui</div>')+'</div>';
   }).join("");
 }
+function pausado(c){return c.etapa!=="lead"&&(c.status==="cancelado"||(c.status==="atrasado"&&!!c.pausar_em&&c.pausar_em<=hojeISO()));}
 function cartao(c){
   var t=[];
   if(c.plano)t.push('<span class="tag">'+esc(PLANOS[c.plano]||c.plano)+(c.moeda?" · "+c.moeda.toUpperCase():"")+'</span>');
+  if(pausado(c))t.push('<span class="tag cancelado">serviço pausado</span>');
+  else if(c.status==="atrasado"&&c.pausar_em)t.push('<span class="tag atrasado">pausa em '+dataBR(c.pausar_em)+'</span>');
   if(c.etapa!=="lead"&&c.status)t.push('<span class="tag '+esc(c.status)+'">'+esc(c.status)+'</span>');
   if(c.proximo_em)t.push('<span class="tag'+(c.proximo_em<=hojeISO()?" hoje":"")+'">📅 '+dataBR(c.proximo_em)+'</span>');
   t.push('<span class="tag">'+dias(c.etapa_desde||c.criado_em)+'</span>');

@@ -121,8 +121,11 @@ Deno.serve(async (req) => {
     if (error) return new Response("erro ao salvar", { status: 500 });
   }
 
-  if (ev.type === "invoice.payment_failed" && o.subscription) {
-    await db.from("clientes").update({ status: "atrasado" }).eq("stripe_subscription_id", o.subscription);
+  // Nas versões novas do Stripe a assinatura vem dentro de "parent"
+  const assinatura = o.subscription ?? o.parent?.subscription_details?.subscription;
+  if (ev.type === "invoice.payment_failed" && assinatura) {
+    const { error } = await db.from("clientes").update({ status: "atrasado" }).eq("stripe_subscription_id", assinatura);
+    if (error) return new Response("erro ao salvar", { status: 500 });
   }
 
   return new Response("ok", { status: 200 });
