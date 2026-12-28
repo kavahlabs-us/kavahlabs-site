@@ -44,6 +44,11 @@ const STATUS: Record<string, string> = {
   canceled: "cancelado", incomplete_expired: "cancelado", incomplete: "pendente", paused: "atrasado",
 };
 
+// Compra pelo link traz o payment_link; pela página de pagamento própria (função "pagar") traz metadata
+// deno-lint-ignore no-explicit-any
+const planoDaCompra = (o: any): [string | null, string] =>
+  LINKS[o.payment_link] ?? [o.metadata?.plano ?? null, o.metadata?.moeda ?? o.currency];
+
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 
 async function assinaturaValida(corpo: string, cabecalho: string | null, segredo: string) {
@@ -81,7 +86,7 @@ Deno.serve(async (req) => {
   if (ev.type === "checkout.session.completed") {
     const email = (o.customer_details?.email ?? o.customer_email ?? "").toLowerCase();
     if (!email) return new Response("sem e-mail", { status: 200 });
-    const [plano, moeda] = LINKS[o.payment_link] ?? [null, o.currency];
+    const [plano, moeda] = planoDaCompra(o);
     const { error } = await db.from("clientes").upsert({
       email,
       nome: o.customer_details?.name ?? null,
@@ -100,7 +105,7 @@ Deno.serve(async (req) => {
   if (ev.type === "checkout.session.expired") {
     const email = (o.customer_details?.email ?? o.customer_email ?? "").toLowerCase();
     if (email) {
-      const [plano, moeda] = LINKS[o.payment_link] ?? [null, o.currency];
+      const [plano, moeda] = planoDaCompra(o);
       await db.from("clientes").upsert({
         email, nome: o.customer_details?.name ?? null, telefone: o.customer_details?.phone ?? null,
         plano, moeda, etapa: "lead", origem: "checkout abandonado",

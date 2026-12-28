@@ -2,14 +2,8 @@
 (function(){
 "use strict";
 var WHATSAPP="19785957089";
-var CHECKOUT={
-  whatsapp:{pt:"https://buy.stripe.com/dRmfZhe2BcsD3FqgJ23gk08",en:"https://buy.stripe.com/4gMcN5bUt9gra3O9gA3gk09"},
-  time:{pt:"https://buy.stripe.com/8x2aEXcYx2S3cbW0K43gk0a",en:"https://buy.stripe.com/eVq4gzbUt50bek4gJ23gk0b"},
-  voz:{pt:"https://buy.stripe.com/6oUcN50bL8cn0tecsM3gk0n",en:"https://buy.stripe.com/6oUbJ1e2BdwH7VG3Wg3gk0m"},
-  premium:{pt:"https://buy.stripe.com/eVq8wP0bLakvb7SboI3gk0k",en:"https://buy.stripe.com/5kQ9AT9MlgIT1xi8cw3gk0l"},
-  gestao:{pt:"https://buy.stripe.com/aFaeVdbUt78jfo864o3gk0e",en:"https://buy.stripe.com/5kQ14n9Ml1NZek4dwQ3gk0f"},
-  site:{pt:"https://buy.stripe.com/5kQ5kDgaJ78j5Ny78s3gk0i",en:"https://buy.stripe.com/5kQcN51fPboz0te1O83gk0j"}
-};
+/* a função "pagar" abre o Stripe com o preço do site (sem conversão pelo câmbio) */
+var PAGAR="https://vyjzpaknczjhhkjsqlag.supabase.co/functions/v1/pagar";
 
 var NOME={nina:"Nina",sofia:"Sofia",lia:"Lia",davi:"Davi",theo:"Theo",iris:"Íris",maya:"Maya"};
 var lang="pt",moeda="usd";
@@ -21,7 +15,7 @@ function setLang(l,m){
   updateLinks();conversas();
 }
 function updateLinks(){
-  document.querySelectorAll(".js-buy").forEach(function(b){var p=CHECKOUT[b.dataset.plan];if(p){b.href=moeda==="brl"?p.pt:p.en+"?locale="+(lang==="pt"?"pt-BR":"en");b.target="_blank";b.rel="noopener";}});
+  document.querySelectorAll(".js-buy").forEach(function(b){b.href=PAGAR+"?plano="+b.dataset.plan+"&moeda="+moeda+"&lang="+lang;b.target="_blank";b.rel="noopener nofollow";});
   document.querySelectorAll(".js-wpp").forEach(function(b){b.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(b.dataset[lang]||"");b.target="_blank";b.rel="noopener";});
 }
 
