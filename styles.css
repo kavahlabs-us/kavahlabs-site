@@ -42,7 +42,7 @@ h1 em,h2 em,h3 em,h4 em{font:400 1.12em/1 var(--mao);letter-spacing:0;color:var(
 .svs{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:34px}
 .sv{grid-column:span 2;background:#fff;border-radius:26px;padding:26px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .15s}
 .sv:hover{transform:translateY(-3px)}.sv.big{grid-column:span 3;padding:32px}.sv.big h3{font-size:30px}.sv.big img{border-radius:50%;margin-bottom:18px}
-.sv p{color:var(--soft);flex:1}.sv small{color:var(--soft);font-size:15px}.sv.esc{background:var(--dark);color:#fff}.sv.esc p,.sv.esc small{color:#DCCBE4}.sv.esc em{color:var(--rosa)}
+.sv p{color:var(--soft);flex:1;margin-bottom:0}.sv small{color:var(--soft);font-size:15px}.sv.esc{background:var(--dark);color:#fff}.sv.esc p,.sv.esc small{color:#DCCBE4}.sv.esc em{color:var(--rosa)}
 .sv-nota{margin:24px 0 0;color:var(--soft)}
 @media(max-width:860px){.svs{grid-template-columns:1fr}.sv,.sv.big{grid-column:auto;padding:24px}}
 
