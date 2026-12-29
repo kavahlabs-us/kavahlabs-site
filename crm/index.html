@@ -46,6 +46,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(246,241,234,.94);backdrop
 .tag.ativo{color:var(--ok);border-color:#C9D7C4}.tag.atrasado{color:var(--warn);border-color:#E7CFAF}.tag.cancelado{color:var(--bad);border-color:#E3C1BB}
 .tag.hoje{background:var(--acc);color:#fff;border-color:var(--acc)}
 .empty{font-size:13px;color:var(--mute);text-align:center;padding:16px 6px}
+.ags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}label.ag{display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:20px;background:var(--bg);font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--soft);cursor:pointer}label.ag input{width:auto;margin:0;accent-color:var(--acc)}label.ag:has(input:checked){border-color:var(--acc);color:var(--ink,#2b211c)}
 /* gaveta */
 #fundo{position:fixed;inset:0;background:rgba(43,33,28,.35);z-index:10;display:none}
 #gaveta{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);z-index:11;overflow-y:auto;transform:translateX(100%);transition:transform .25s;padding:22px 22px 60px;visibility:hidden}
@@ -105,6 +106,9 @@ var ETAPAS=[["lead","Leads"],["aguardando_cerebro","Pagou"],["reuniao","Reunião
 var NOME_ETAPA={};ETAPAS.forEach(function(e){NOME_ETAPA[e[0]]=e[1];});
 var PLANOS={voz:"Recepcionista de voz",whatsapp:"Agente de WhatsApp",essencial:"Essencial",time:"Time de Agentes",premium:"Completo",gestao:"Atendente + gestão",site:"Site profissional"};
 var MENSAL={voz:{brl:297,usd:147},whatsapp:{brl:297,usd:147},essencial:{brl:197,usd:97},time:{brl:497,usd:247},premium:{brl:897,usd:447},gestao:{brl:494,usd:247},site:{brl:127,usd:67}};
+var AGENTES=[["nina","Nina"],["maya","Maya"],["iris","Íris"],["sofia","Sofia"],["lia","Lia"],["davi","Davi"],["theo","Theo"]];
+var DO_PLANO={voz:["sofia"],whatsapp:["sofia"],gestao:["sofia"],time:["nina","maya","iris","lia","davi","theo"],premium:["nina","maya","iris","sofia","lia","davi","theo"]};
+function mensalDe(c){return c.valor_mensal!=null?Number(c.valor_mensal):(MENSAL[c.plano]&&c.moeda?MENSAL[c.plano][c.moeda]:null);}
 var $=function(id){return document.getElementById(id);};
 var lista=[],busca="",aberto=null;
 
@@ -178,7 +182,7 @@ function desenhar(){
   var vis=lista.filter(function(c){return !q||[c.nome,c.email,c.telefone].join(" ").toLowerCase().indexOf(q)>-1;});
   // números
   var ativos=lista.filter(function(c){return c.status==="ativo"&&c.etapa!=="perdido";});
-  var mrr={brl:0,usd:0};ativos.forEach(function(c){var p=MENSAL[c.plano];if(p&&c.moeda&&p[c.moeda])mrr[c.moeda]+=p[c.moeda];});
+  var mrr={brl:0,usd:0};ativos.forEach(function(c){var v=mensalDe(c);if(v&&c.moeda)mrr[c.moeda]+=v;});
   var hoje=hojeISO(),tarefas=lista.filter(function(c){return c.proximo_em&&c.proximo_em<=hoje&&c.etapa!=="perdido";}).length;
   $("stats").innerHTML=[
     ["Clientes ativos",ativos.length],
@@ -199,6 +203,7 @@ function pausado(c){return c.etapa!=="lead"&&(c.status==="cancelado"||(c.status=
 function cartao(c){
   var t=[];
   if(c.plano)t.push('<span class="tag">'+esc(PLANOS[c.plano]||c.plano)+(c.moeda?" · "+c.moeda.toUpperCase():"")+'</span>');
+  if((c.agentes||[]).length)t.push('<span class="tag">'+(c.agentes.length===1?"1 agente":c.agentes.length+" agentes")+'</span>');
   if(pausado(c))t.push('<span class="tag cancelado">serviço pausado</span>');
   else if(c.status==="atrasado"&&c.pausar_em)t.push('<span class="tag atrasado">pausa em '+dataBR(c.pausar_em)+'</span>');
   if(c.etapa!=="lead"&&c.status)t.push('<span class="tag '+esc(c.status)+'">'+esc(c.status)+'</span>');
@@ -231,11 +236,11 @@ async function abrir(id,quieto){
   var g=$("gaveta");
   var opE=ETAPAS.map(function(e){return '<option value="'+e[0]+'"'+(c.etapa===e[0]?" selected":"")+'>'+e[1]+'</option>';}).join("");
   var opP='<option value="">—</option>'+Object.keys(PLANOS).map(function(k){return '<option value="'+k+'"'+(c.plano===k?" selected":"")+'>'+PLANOS[k]+'</option>';}).join("");
-  var mensal=MENSAL[c.plano]&&c.moeda?dinheiro(MENSAL[c.plano][c.moeda],c.moeda)+"/mês":"";
+  var vm=mensalDe(c),mensal=vm!=null&&c.moeda?dinheiro(vm,c.moeda)+"/mês":"";
   g.innerHTML='<div class="gh"><div><h2>'+esc(c.nome||"Sem nome")+'</h2><div style="color:var(--mute);font-size:14px">'+esc(c.email)+(c.telefone?" · "+esc(c.telefone):"")+'</div>'+
     '<div class="tags"><span class="tag">'+esc(NOME_ETAPA[c.etapa]||c.etapa)+'</span>'+(c.status?'<span class="tag '+esc(c.status)+'">'+esc(c.status)+'</span>':'')+(mensal?'<span class="tag">'+mensal+'</span>':'')+'<span class="tag">origem: '+esc(c.origem||"site")+'</span></div></div><button class="x" id="fechar" aria-label="Fechar">×</button></div>'+
     '<div class="acts">'+(wpp(c.telefone)?'<a class="btn sm" target="_blank" rel="noopener" href="'+wpp(c.telefone)+'">WhatsApp</a>':'')+'<a class="btn ghost sm" href="mailto:'+esc(c.email)+'">E-mail</a>'+
-    (c.stripe_customer_id&&c.stripe_customer_id.indexOf("cus_")===0?'<a class="btn ghost sm" target="_blank" rel="noopener" href="https://dashboard.stripe.com/customers/'+esc(c.stripe_customer_id)+'">Ver no Stripe</a>':'')+'</div>'+
+    (c.stripe_customer_id&&c.stripe_customer_id.indexOf("cus_")===0?'<a class="btn ghost sm" target="_blank" rel="noopener" href="https://dashboard.stripe.com/customers/'+esc(c.stripe_customer_id)+'">Ver no Stripe</a>':'')+(/^https:\/\//.test(c.painel_url||"")?'<a class="btn ghost sm" target="_blank" rel="noopener" href="'+esc(c.painel_url)+'">Abrir o painel</a>':'')+'</div>'+
     '<form class="sec" id="fFicha"><h4>Acompanhamento</h4><div class="grid2">'+
     '<div><label>Etapa</label><select name="etapa">'+opE+'</select></div>'+
     '<div><label>Plano</label><select name="plano">'+opP+'</select></div></div>'+
@@ -244,21 +249,33 @@ async function abrir(id,quieto){
     '<div><label>Nome</label><input name="nome" value="'+esc(c.nome)+'"></div></div>'+
     '<div class="grid2"><div><label>WhatsApp</label><input name="telefone" value="'+esc(c.telefone)+'"></div><div><label>Moeda</label><select name="moeda"><option value="">—</option><option value="brl"'+(c.moeda==="brl"?" selected":"")+'>Reais</option><option value="usd"'+(c.moeda==="usd"?" selected":"")+'>Dólar</option></select></div></div>'+
     '<div id="perdaBox"'+(c.etapa==="perdido"?"":" hidden")+'><label>Por que perdeu</label><input name="motivo_perda" value="'+esc(c.motivo_perda)+'"></div>'+
+    '<h4 style="margin-top:20px">Agentes e valores</h4><div class="ags" role="group" aria-label="Agentes desta empresa">'+AGENTES.map(function(a){return '<label class="ag"><input type="checkbox" name="agentes" value="'+a[0]+'"'+((c.agentes||[]).indexOf(a[0])>-1?" checked":"")+'>'+a[1]+'</label>';}).join("")+'</div>'+
+    '<div class="grid2"><div><label>Mensal combinado</label><input type="number" min="0" step="0.01" name="valor_mensal" value="'+esc(c.valor_mensal)+'" placeholder="Vazio = preço do plano"></div>'+
+    '<div><label>Implantação combinada</label><input type="number" min="0" step="0.01" name="valor_implantacao" value="'+esc(c.valor_implantacao)+'"></div></div>'+
+    '<label>Link do painel do cliente</label><input type="url" name="painel_url" value="'+esc(c.painel_url)+'" placeholder="https://">'+
     '<div style="margin-top:14px"><button class="btn sm">Salvar</button><span class="saved" id="salvo"></span></div></form>'+
+    '<div class="sec"><h4>Ficha dos agentes</h4><div id="ficha"><div class="empty">Carregando…</div></div></div>'+
     '<div class="sec"><h4>Anotações</h4><form id="fNota" style="display:flex;gap:8px"><input id="nota" placeholder="Ex.: conversamos, quer começar segunda"><button class="btn sm">Anotar</button></form><div id="notas"><div class="empty">Carregando…</div></div></div>'+
     '<div class="sec"><h4>Formulário do negócio</h4><div id="cerebro"><div class="empty">Carregando…</div></div></div>';
   g.classList.add("on");$("fundo").classList.add("on");
   $("fechar").onclick=fechar;
   var f=$("fFicha");
   f.etapa.onchange=function(){$("perdaBox").hidden=this.value!=="perdido";};
+  f.plano.onchange=function(){var ks=DO_PLANO[this.value]||[],cx=[].slice.call(f.querySelectorAll('[name="agentes"]'));if(!cx.some(function(x){return x.checked;}))cx.forEach(function(x){x.checked=ks.indexOf(x.value)>-1;});};
   f.onsubmit=async function(e){e.preventDefault();
-    var d={};["etapa","plano","proximo_passo","proximo_em","nome","telefone","moeda","motivo_perda"].forEach(function(k){d[k]=f[k].value.trim()||null;});
-    d.etapa=d.etapa||"lead";
+    var d={};["valor_mensal","valor_implantacao","painel_url","etapa","plano","proximo_passo","proximo_em","nome","telefone","moeda","motivo_perda"].forEach(function(k){d[k]=f[k].value.trim()||null;});
+    d.etapa=d.etapa||"lead";d.agentes=[].slice.call(f.querySelectorAll('[name="agentes"]:checked')).map(function(x){return x.value;});
     if(await mudar(id,d)){var s=$("salvo");if(s)s.textContent="Salvo ✓";}
   };
   $("fNota").onsubmit=async function(e){e.preventDefault();var t=$("nota").value.trim();if(!t)return;
     var r=await sb.from("notas").insert({cliente_id:id,texto:t});if(r.error){alert(r.error.message);return;}$("nota").value="";notas(id);};
-  notas(id);cerebro(c);
+  notas(id);cerebro(c);ficha(id);
+}
+async function ficha(id){
+  var r=await sb.from("fichas").select("mudanca,criado_em").eq("cliente_id",id).order("id",{ascending:false}).limit(10);
+  var el=$("ficha");if(!el||aberto!==id)return;
+  if(r.error){el.innerHTML='<div class="empty">Não consegui abrir a ficha agora</div>';return;}
+  el.innerHTML=r.data.length?r.data.map(function(n,i){return '<div class="nota"><div><small>'+(i?"":"Versão atual · ")+new Date(n.criado_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+'</small>'+esc(n.mudanca)+'</div></div>';}).join(""):'<div class="empty">Ainda sem ficha. Peça no escritório: “cria a ficha desta empresa”.</div>';
 }
 async function notas(id){
   var r=await sb.from("notas").select("*").eq("cliente_id",id).order("criado_em",{ascending:false});
