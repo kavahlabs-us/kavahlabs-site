@@ -40,9 +40,25 @@ h1 em,h2 em,h3 em,h4 em{font:400 1.12em/1 var(--mao);letter-spacing:0;color:var(
 .hero-time{margin-top:34px}.hero-time img{display:block;width:100%}
 
 .svs{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:34px}
-.sv{grid-column:span 2;background:#fff;border-radius:26px;padding:26px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .15s}
-.sv:hover{transform:translateY(-3px)}.sv.big{grid-column:span 3;padding:32px}.sv.big h3{font-size:30px}.sv.big img{border-radius:50%;margin-bottom:18px}
+.sv{grid-column:span 2;min-width:0;background:#fff;border-radius:26px;padding:26px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .15s}
+.sv:hover{transform:translateY(-3px)}.sv.big{grid-column:span 3;padding:32px}.sv.big h3{font-size:30px}
 .sv p{color:var(--soft);flex:1;margin-bottom:0}.sv small{color:var(--soft);font-size:15px}.sv.esc{background:var(--dark);color:#fff}.sv.esc p,.sv.esc small{color:#DCCBE4}.sv.esc em{color:var(--rosa)}
+.sv.esc .ass{flex:none;margin-top:14px;color:#fff;font-weight:600}
+/* miniaturas dos cartões */
+.mini{height:116px;margin-bottom:22px;border-radius:18px;background:var(--mini,#F3ECF9);display:flex;align-items:center;justify-content:center;gap:12px;overflow:hidden;padding:0 16px}
+.mini i,.mini u,.mini b,.mini em,.mini s,.mini span{display:block;text-decoration:none;font-style:normal}
+.mini img{border-radius:50%;width:64px;height:64px;flex:none}
+.big .mini{height:150px}.big .mini img{width:84px;height:84px}
+.m-wpp span{flex:0 1 190px;min-width:0;display:grid;gap:8px}.m-wpp i{height:22px;border-radius:12px}.m-wpp .q{background:#fff;width:62%}.m-wpp .a{background:#BFE8C6;width:86%;justify-self:end}.m-wpp .a.c{width:48%}
+.m-time{gap:0;padding:0 6px}.m-time img{width:44px;height:44px;border:3px solid #F3ECF9;margin-left:-12px}.m-time img:first-child{margin-left:0}
+.m-voz{gap:8px;padding:0 8px}.m-voz span{display:flex;align-items:center;gap:3px}.m-voz span i{width:4px;border-radius:3px;background:#B79AD6}.m-voz svg{background:#2FA85A;border-radius:50%;padding:9px;box-sizing:content-box;flex:none}
+.m-tela{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 16px rgba(43,18,48,.12)}
+.mini.m-pln{background:#FBF7F0;padding:0;gap:0;align-items:stretch;justify-content:stretch;box-shadow:none;border-radius:18px}
+.m-pln .lat{width:26%;background:#EADFF5;padding:16px 12px}.m-pln .lat b{height:16px;border-radius:9px;background:#C2185B;margin-bottom:12px}.m-pln .lat i{height:7px;border-radius:4px;background:#C9B3DF;margin-bottom:9px;width:80%}
+.m-pln .cor{flex:1;padding:16px}.m-pln .cor .t{height:12px;width:44%;border-radius:6px;background:#2B1230;margin-bottom:12px}.m-pln .cor>span{display:grid;grid-template-columns:1.6fr 1fr;gap:9px}.m-pln .cor u{height:40px;border-radius:9px;background:#fff;box-shadow:0 2px 8px rgba(43,18,48,.08)}.m-pln .cor .l{background:#DCC8FF}.m-pln .cor .d{background:#2B1230}
+.m-pln .cor .ok{background:linear-gradient(#C2185B,#C2185B) 10px 10px/8px 8px no-repeat,linear-gradient(#DCCBE4,#DCCBE4) 26px 11px/55% 6px no-repeat,linear-gradient(#DCC8FF,#DCC8FF) 10px 24px/8px 8px no-repeat,linear-gradient(#DCCBE4,#DCCBE4) 26px 25px/40% 6px no-repeat,#fff}
+.m-site,.m-sis{height:84px;flex:0 1 112px}.m-site b{display:flex;gap:4px;padding:6px 8px}.m-site b i{width:5px;height:5px;border-radius:50%;background:#C9B3DF}.m-site em{height:26px;background:linear-gradient(120deg,#C2185B,#7B2C8F)}.m-site u{height:5px;border-radius:3px;background:#DCCBE4;margin:7px 10px 0}.m-site u.c{width:45%}.m-site s{width:30px;height:9px;border-radius:5px;background:#C2185B;margin:6px 10px}
+.m-sis{padding:10px;box-sizing:border-box}.m-sis b{height:6px;width:50%;border-radius:3px;background:#2B1230}.m-sis span{height:36px;display:flex;align-items:flex-end;gap:6px;margin:7px 0}.m-sis span i{flex:1;border-radius:3px 3px 0 0;background:#B79AD6}.m-sis span i:last-child{background:#C2185B}.m-sis u{height:5px;border-radius:3px;background:#DCCBE4}
 .sv-nota{margin:24px 0 0;color:var(--soft)}
 @media(max-width:860px){.svs{grid-template-columns:1fr}.sv,.sv.big{grid-column:auto;padding:24px}}
 
